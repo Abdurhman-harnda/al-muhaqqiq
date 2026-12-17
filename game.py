@@ -1,15 +1,29 @@
 suspects = {
     "suspect1": {
-        "name": "Fhad",
+        "name": "Fahad",
         "job": "Shop worker",
         "secret": "I have a key to the shop.",
         "Answers": [],
+        "replies": {
+            "where": "I was at cafe.",
+            "keysaw": "I was near the shop.",
+            "who": "I was with my family.",
+            "what": "I don't know.",
+            "key": "Oh, that key?",
+        },
     },
     "suspect2": {
         "name": "Sara",
         "job": "Shop customer",
-        "secret": "She witnest",
+        "secret": "She witnessed the crime.",
         "Answers": [],
+        "replies": {
+            "where": "I was at home.",
+            "keysaw": "I was near the shop.",
+            "who": "I was with my friend.",
+            "what": "I don't know what you are talking about.",
+            "key": "What key?",
+        },
     },
 }
 
@@ -37,29 +51,30 @@ while tries > 0:
     answer = ""
     question = question.lower()
     if question in history and "where" not in question:
-        answer = " You already asked that question."
+        answer = "You already asked that question."
     elif "where" in question:
         if saw_key:
-            answer = " OK... I was near the shop."
+            answer = suspect["replies"]["keysaw"]
         else:
-            answer = " I was at home."
+            answer = suspect["replies"]["where"]
     elif "key" in question:
-        answer = " What key?"
+        answer = suspect["replies"]["key"]
         saw_key = True
     elif "what" in question:
-        answer = " i don't know what you are talking about."
+        answer = suspect["replies"]["what"]
     elif "who" in question:
-        answer = " I was with my friend."
+        answer = suspect["replies"]["who"]
     elif "bye" in question:
         answer = " Goodbye."
+        print(f"{suspect['name']}: {answer}")
         break
     else:
-        answer = " I don't know."
-    print(f"{suspect['name']}:{answer}")
+        answer = "I don't know."
+    print(f"{suspect['name']}: {answer}")
     history.append(question)
     suspect["Answers"].append(answer)
     if tries == 0:
-        print(f"{suspect['name']} get angry, You have no more tries left. Game Over.")
+        print(f"{suspect['name']} gets angry, You have no more tries left. Game Over.")
 
 print("Case Report:")
 print("---------------------")
