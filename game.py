@@ -1,29 +1,26 @@
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv()
+client = genai.Client()
+
+
 suspects = {
     "suspect1": {
         "name": "Fahad",
         "job": "Shop worker",
-        "secret": "I have a key to the shop.",
+        "truth": "You have a key to the shop, but you hide it and lie. You took the money from the shop.",
+        "lie": "You were at home all day on sick leave.",
+        "evidence": "a camera saw u steal the key",
         "Answers": [],
-        "replies": {
-            "where": "I was at cafe.",
-            "keysaw": "I was near the shop.",
-            "who": "I was with my family.",
-            "what": "I don't know.",
-            "key": "Oh, that key?",
-        },
     },
     "suspect2": {
         "name": "Sara",
         "job": "Shop customer",
-        "secret": "She witnessed the crime.",
+        "truth": "You don't have the key for the shop, but you saw who took it Fahad, but you lie because you are scared.",
+        "lie": "You were at home all day on sick leave.",
+        "evidence": "a neighbor saw you near the shop at 11 pm.",
         "Answers": [],
-        "replies": {
-            "where": "I was at home.",
-            "keysaw": "I was near the shop.",
-            "who": "I was with my friend.",
-            "what": "I don't know what you are talking about.",
-            "key": "What key?",
-        },
     },
 }
 
@@ -39,38 +36,44 @@ while not start_chat:
         start_chat = True
     else:
         print("Invalid ID, Select again.")
-print(f"Suspect:{suspect['name']}")
+
+rules = f"""You are {suspect["name"]}, a {suspect["job"]}.
+being questioned about a theft.
+The truth: {suspect["truth"]}
+Your lie: {suspect["lie"]}
+You admit the truth only if the detective mentions: {suspect["evidence"]}
+If the detective claims any other evidence, say it's a lie.
+Answer in 1-2 short sentences, in the player's language."""
+
+thief = "Fahad"
 
 history = []
 tries = 5
-saw_key = False
+last_id = None
 while tries > 0:
     print(f"You have {tries} tries left.")
-    tries = tries - 1
-    question = input("Ask:")
+    question = input("Ask: ")
     answer = ""
-    question = question.lower()
-    if question in history and "where" not in question:
-        answer = "You already asked that question."
-    elif "where" in question:
-        if saw_key:
-            answer = suspect["replies"]["keysaw"]
-        else:
-            answer = suspect["replies"]["where"]
-    elif "key" in question:
-        answer = suspect["replies"]["key"]
-        saw_key = True
-    elif "what" in question:
-        answer = suspect["replies"]["what"]
-    elif "who" in question:
-        answer = suspect["replies"]["who"]
-    elif "bye" in question:
+
+    if "bye" in question.lower():
         answer = " Goodbye."
         print(f"{suspect['name']}: {answer}")
         break
-    else:
-        answer = "I don't know."
-    print(f"{suspect['name']}: {answer}")
+    try:
+        reply = client.interactions.create(
+            model="gemini-3.5-flash-lite",
+            system_instruction=rules,
+            input=question,
+            previous_interaction_id=last_id,
+        )
+        last_id = reply.id
+        print(f"{suspect['name']}: ", reply.output_text)
+        answer = reply.output_text
+        tries = tries - 1
+    except Exception as error:
+        print("The Ai is busy, ask again.", error)
+        continue
+
     history.append(question)
     suspect["Answers"].append(answer)
     if tries == 0:
@@ -84,5 +87,15 @@ print("number of questions asked:", " ", len(history))
 for i in history:
     print(i)
 
-    print("------")
+    print("-" * 6)
 print(suspect["Answers"])
+
+print("_" * 26)
+
+thief_name = input("Who stole it? ")
+wins = 0
+if thief_name.lower() == thief.lower():
+    wins = wins + 1
+    print(f"+1 Win  Case solved!\n Total solved casies:{wins}")
+else:
+    print("Wrong, the thief escaped.")
