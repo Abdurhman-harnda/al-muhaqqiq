@@ -96,6 +96,6 @@ thief_name = input("Who stole it? ")
 wins = 0
 if thief_name.lower() == thief.lower():
     wins = wins + 1
-    print(f"+1 Win  Case solved!\n Total solved casies:{wins}")
+    print(f"+1 Win  Case solved!\n Total solved cases:{wins}")
 else:
     print("Wrong, the thief escaped.")
