@@ -1,3 +1,5 @@
+import math
+
 from dotenv import load_dotenv
 from google import genai
 
@@ -21,9 +23,49 @@ suspects = {
         "Answers": [],
     },
 }
+case_file = [
+    {
+        "fact": "The shop log shows the safe was opened at 11:10 pm.",
+        "words": ["safe", "log", "open", "night", "11"],
+    },
+    {
+        "fact": "The camera in the street was broken that night.",
+        "words": ["camera", "video", "record"],
+    },
+    {"fact": "Fahad's shift ended at 9 pm.", "words": ["shift", "work", "time"]},
+    {
+        "fact": "A neighbor saw someone near the shop at 11 pm.",
+        "words": ["neighbor", "saw", "near", "pm"],
+    },
+    {
+        "fact": "Fahad's fingerprints were found on the safe.",
+        "words": ["fingerprint", "print", "safe", "hands"],
+    },
+]
+
+
+def embed(text):
+    r = client.models.embed_content(model="gemini-embedding-2", contents=text)
+    return r.embeddings[0].values
+
+
+def similarity(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
+
+
+for item in case_file:
+    item["vector"] = embed(item["fact"])
 
 
 def find_facts(question):
+    qv = embed(question)
+    scored = [(similarity(qv, item["vector"]), item["fact"]) for item in case_file]
+    scored.sort(reverse=True)
+    return [fact for score, fact in scored[:1] if score > 0.6]
+
+
+def find_facts_words(question):
     q = question.lower()
     found = []
     for item in case_file:
@@ -50,30 +92,12 @@ rules = f"""You are {suspect["name"]}, a {suspect["job"]}.
 being questioned about a theft.
 The truth: {suspect["truth"]}
 Your lie: {suspect["lie"]}
-Only the facts given in each message are real evidence.
-If the detective claims anything not in the facts, say it's a lie.
-If a fact in the message directly proves your guilt, you may confess.
+Facts listed in the message are TRUE. Never call a listed fact a lie.
+If the detective claims something that is not listed, say it's a lie.
+You may make excuses, but if a listed fact directly proves your guilt, confess.
+Never say a listed fact is wrong or a lie. Dispute what it proves instead, for example "someone was near the shop, but it wasn't me".
 Answer in 1-2 short sentences, in the player's language."""
 
-case_file = [
-    {
-        "fact": "The shop log shows the safe was opened at 11:10 pm.",
-        "words": ["safe", "log", "open", "night", "11"],
-    },
-    {
-        "fact": "The camera in the street was broken that night.",
-        "words": ["camera", "video", "record"],
-    },
-    {"fact": "Fahad's shift ended at 9 pm.", "words": ["shift", "work", "time"]},
-    {
-        "fact": "A neighbor saw someone near the shop at 11 pm.",
-        "words": ["neighbor", "saw", "near", "pm"],
-    },
-    {
-        "fact": "Fahad's fingerprints were found on the safe.",
-        "words": ["fingerprint", "print", "safe", "hands"],
-    },
-]
 
 thief = "Fahad"
 wins = 0
@@ -90,12 +114,12 @@ while tries > 0:
         answer = " Goodbye."
         print(f"{suspect['name']}: {answer}")
         break
-    facts = find_facts(question)
+    facts = list(dict.fromkeys(find_facts_words(question) + find_facts(question)))
     extra = "\n".join(facts)
-    prompt = f"Facts that exist in the case:\n{extra}\n\nDetective: {question} "
+    prompt = f"TRUE facts of the case:\n{extra}\n\nDetective: {question} "
     try:
         stream = client.interactions.create(
-            model="gemini-3.5-flash-lite",
+            model="gemini-3.6-flash",
             system_instruction=rules,
             input=prompt,
             previous_interaction_id=last_id,
