@@ -1,7 +1,12 @@
 [
-    "Fahad's shift ended at 9 pm.",
-    "Saleh saw Fahad steal the safe.",
-    "Tariq saw Sara in her house at 10 pm.",
-    "The camera in the street was broken that night.",
-    "The shop log shows the safe was opened at 11:10 pm."
+    {"fact": "Fahad's shift ended at 9 pm.",
+     "words": ["shift", "work", "time", "finish", "hours"]},
+    {"fact": "A neighbor saw someone near the shop at 11 pm.",
+     "words": ["neighbor", "saw", "see", "seen", "outside", "witness"]},
+    {"fact": "Fahad's fingerprints were found on the safe.",
+     "words": ["fingerprint", "print", "safe", "vault", "hands", "touch"]},
+    {"fact": "The camera in the street was broken that night.",
+     "words": ["camera", "video", "record", "footage"]},
+    {"fact": "The shop log shows the safe was opened at 11:10 pm.",
+     "words": ["log", "open", "vault", "night"]}
 ]

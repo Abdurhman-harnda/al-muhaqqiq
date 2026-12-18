@@ -1,3 +1,4 @@
+import json
 import math
 import time
 
@@ -25,25 +26,14 @@ suspects = {
         "Answers": [],
     },
 }
-case_file = [
-    {
-        "fact": "The shop log shows the safe was opened at 11:10 pm.",
-        "words": ["safe", "log", "open", "night", "11"],
-    },
-    {
-        "fact": "The camera in the street was broken that night.",
-        "words": ["camera", "video", "record"],
-    },
-    {"fact": "Fahad's shift ended at 9 pm.", "words": ["shift", "work", "time"]},
-    {
-        "fact": "A neighbor saw someone near the shop at 11 pm.",
-        "words": ["neighbor", "saw", "near", "pm"],
-    },
-    {
-        "fact": "Fahad's fingerprints were found on the safe.",
-        "words": ["fingerprint", "print", "safe", "hands"],
-    },
-]
+
+
+def load():
+    with open("case.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+case_file = load()
 
 
 def embed(text):
@@ -56,26 +46,25 @@ def similarity(a, b):
     return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
 
 
-for item in case_file:
-    item["vector"] = embed(item["fact"])
+vectors = [embed(item["fact"]) for item in case_file]
 
 
 def find_facts(question):
     qv = embed(question)
-    scored = [(similarity(qv, item["vector"]), item["fact"]) for item in case_file]
+    scored = [(similarity(qv, v), item["fact"]) for v, item in zip(vectors, case_file)]
     scored.sort(reverse=True)
-    return [fact for score, fact in scored[:1] if score > 0.6]
+    return [f for score, f in scored[:1] if score > 0.6]
 
 
 def find_facts_words(question):
     q = question.lower()
-    found = []
+    result = []
     for item in case_file:
-        for word in item["words"]:
-            if word in q:
-                found.append(item["fact"])
+        for w in item["words"]:
+            if w in q:
+                result.append(item["fact"])
                 break
-    return found
+    return result
 
 
 start_chat = False
@@ -98,6 +87,8 @@ Facts listed in the message are TRUE. Never call a listed fact a lie.
 If the detective claims something that is not listed, say it's a lie.
 You may make excuses, but if a listed fact directly proves your guilt, confess.
 Never say a listed fact is wrong or a lie. Dispute what it proves instead, for example "someone was near the shop, but it wasn't me".
+Mention your alibi only when asked where you were or what you did. Do not repeat it in every answer.
+Answer exactly what was asked, and use the facts only if they are relevant to the question.
 Answer in 1-2 short sentences, in the player's language."""
 
 
