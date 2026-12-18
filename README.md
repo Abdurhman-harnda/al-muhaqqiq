@@ -14,3 +14,5 @@ Run: `python game.py`
 | Hybrid (used) | 5/5 | 3 |
 
 Small test; with more facts the gap would likely change.
+
+Model test: gemini-3.6-flash took 245s per answer, flash-lite 6.3s. Using flash-lite.

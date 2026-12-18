@@ -1,4 +1,5 @@
 import math
+import time
 
 from dotenv import load_dotenv
 from google import genai
@@ -6,6 +7,7 @@ from google import genai
 load_dotenv()
 client = genai.Client()
 
+MODEL = "gemini-3.5-flash-lite"
 
 suspects = {
     "suspect1": {
@@ -117,9 +119,10 @@ while tries > 0:
     facts = list(dict.fromkeys(find_facts_words(question) + find_facts(question)))
     extra = "\n".join(facts)
     prompt = f"TRUE facts of the case:\n{extra}\n\nDetective: {question} "
+    t = time.time()
     try:
         stream = client.interactions.create(
-            model="gemini-3.6-flash",
+            model=MODEL,
             system_instruction=rules,
             input=prompt,
             previous_interaction_id=last_id,
@@ -135,6 +138,7 @@ while tries > 0:
                 print(event.delta.text, end="", flush=True)
                 answer = answer + event.delta.text
         print()
+        print(f"({round(time.time() - t, 1)}s)")
 
         last_id = new_id
         tries = tries - 1
