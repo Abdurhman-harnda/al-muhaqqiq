@@ -1,12 +1,6 @@
-import json
-import math
 import time
 
-from dotenv import load_dotenv
-from google import genai
-
-load_dotenv()
-client = genai.Client()
+from retrieval import client, find_all
 
 MODEL = "gemini-3.5-flash-lite"
 
@@ -26,45 +20,6 @@ suspects = {
         "Answers": [],
     },
 }
-
-
-def load():
-    with open("case.json", encoding="utf-8") as f:
-        return json.load(f)
-
-
-case_file = load()
-
-
-def embed(text):
-    r = client.models.embed_content(model="gemini-embedding-2", contents=text)
-    return r.embeddings[0].values
-
-
-def similarity(a, b):
-    dot = sum(x * y for x, y in zip(a, b))
-    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
-
-
-vectors = [embed(item["fact"]) for item in case_file]
-
-
-def find_facts(question):
-    qv = embed(question)
-    scored = [(similarity(qv, v), item["fact"]) for v, item in zip(vectors, case_file)]
-    scored.sort(reverse=True)
-    return [f for score, f in scored[:1] if score > 0.6]
-
-
-def find_facts_words(question):
-    q = question.lower()
-    result = []
-    for item in case_file:
-        for w in item["words"]:
-            if w in q:
-                result.append(item["fact"])
-                break
-    return result
 
 
 start_chat = False
@@ -107,7 +62,7 @@ while tries > 0:
         answer = " Goodbye."
         print(f"{suspect['name']}: {answer}")
         break
-    facts = list(dict.fromkeys(find_facts_words(question) + find_facts(question)))
+    facts = find_all(question)
     extra = "\n".join(facts)
     prompt = f"TRUE facts of the case:\n{extra}\n\nDetective: {question} "
     t = time.time()
