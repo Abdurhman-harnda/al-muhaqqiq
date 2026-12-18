@@ -11,7 +11,6 @@ suspects = {
         "job": "Shop worker",
         "truth": "You have a key to the shop, but you hide it and lie. You took the money from the shop.",
         "lie": "You were at home all day on sick leave.",
-        "evidence": "a camera saw u steal the key",
         "Answers": [],
     },
     "suspect2": {
@@ -19,10 +18,20 @@ suspects = {
         "job": "Shop customer",
         "truth": "You don't have the key for the shop, but you saw who took it Fahad, but you lie because you are scared.",
         "lie": "You were at home all day on sick leave.",
-        "evidence": "a neighbor saw you near the shop at 11 pm.",
         "Answers": [],
     },
 }
+
+
+def find_facts(question):
+    q = question.lower()
+    found = []
+    for item in case_file:
+        for word in item["words"]:
+            if word in q:
+                found.append(item["fact"])
+                break
+    return found
 
 
 start_chat = False
@@ -41,9 +50,30 @@ rules = f"""You are {suspect["name"]}, a {suspect["job"]}.
 being questioned about a theft.
 The truth: {suspect["truth"]}
 Your lie: {suspect["lie"]}
-You admit the truth only if the detective mentions: {suspect["evidence"]}
-If the detective claims any other evidence, say it's a lie.
+Only the facts given in each message are real evidence.
+If the detective claims anything not in the facts, say it's a lie.
+If a fact in the message directly proves your guilt, you may confess.
 Answer in 1-2 short sentences, in the player's language."""
+
+case_file = [
+    {
+        "fact": "The shop log shows the safe was opened at 11:10 pm.",
+        "words": ["safe", "log", "open", "night", "11"],
+    },
+    {
+        "fact": "The camera in the street was broken that night.",
+        "words": ["camera", "video", "record"],
+    },
+    {"fact": "Fahad's shift ended at 9 pm.", "words": ["shift", "work", "time"]},
+    {
+        "fact": "A neighbor saw someone near the shop at 11 pm.",
+        "words": ["neighbor", "saw", "near", "pm"],
+    },
+    {
+        "fact": "Fahad's fingerprints were found on the safe.",
+        "words": ["fingerprint", "print", "safe", "hands"],
+    },
+]
 
 thief = "Fahad"
 wins = 0
@@ -60,11 +90,14 @@ while tries > 0:
         answer = " Goodbye."
         print(f"{suspect['name']}: {answer}")
         break
+    facts = find_facts(question)
+    extra = "\n".join(facts)
+    prompt = f"Facts that exist in the case:\n{extra}\n\nDetective: {question} "
     try:
         stream = client.interactions.create(
             model="gemini-3.5-flash-lite",
             system_instruction=rules,
-            input=question,
+            input=prompt,
             previous_interaction_id=last_id,
             stream=True,
         )
@@ -96,13 +129,14 @@ print("---------------------")
 print(f"Suspect:{suspect['name']}")
 print(f"Job: {suspect['job']}")
 print("number of questions asked:", " ", len(history))
-for i in history:
-    print(i)
 
-    print("-" * 6)
-print(suspect["Answers"])
+print("_" * 50)
 
-print("_" * 26)
+for q, a in zip(history, suspect["Answers"]):
+    print("You:", q)
+    print(suspect["name"] + ":", a)
+
+print("_" * 50)
 
 thief_name = input("Who stole it? ")
 if thief_name.lower() == thief.lower():
