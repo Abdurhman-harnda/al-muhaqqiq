@@ -46,6 +46,7 @@ If the detective claims any other evidence, say it's a lie.
 Answer in 1-2 short sentences, in the player's language."""
 
 thief = "Fahad"
+wins = 0
 
 history = []
 tries = 5
@@ -60,16 +61,27 @@ while tries > 0:
         print(f"{suspect['name']}: {answer}")
         break
     try:
-        reply = client.interactions.create(
+        stream = client.interactions.create(
             model="gemini-3.5-flash-lite",
             system_instruction=rules,
             input=question,
             previous_interaction_id=last_id,
+            stream=True,
         )
-        last_id = reply.id
-        print(f"{suspect['name']}: ", reply.output_text)
-        answer = reply.output_text
+
+        print(f"{suspect['name']}: ", end="")
+        new_id = last_id
+        for event in stream:
+            if event.event_type == "interaction.created":
+                new_id = event.interaction.id
+            elif event.event_type == "step.delta" and event.delta.type == "text":
+                print(event.delta.text, end="", flush=True)
+                answer = answer + event.delta.text
+        print()
+
+        last_id = new_id
         tries = tries - 1
+
     except Exception as error:
         print("The Ai is busy, ask again.", error)
         continue
@@ -93,7 +105,6 @@ print(suspect["Answers"])
 print("_" * 26)
 
 thief_name = input("Who stole it? ")
-wins = 0
 if thief_name.lower() == thief.lower():
     wins = wins + 1
     print(f"+1 Win  Case solved!\n Total solved cases:{wins}")
