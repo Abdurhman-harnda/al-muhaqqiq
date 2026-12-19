@@ -76,3 +76,11 @@ def ask(question: str, suspect: str = "fahad", last_id: str = ""):
         yield sse("done", "")
 
     return StreamingResponse(stream(), media_type="text/event-stream")
+
+
+thief = "fahad"
+
+
+@app.get("/guess")
+def guess(name: str):
+    return {"correct": name.lower() == thief}

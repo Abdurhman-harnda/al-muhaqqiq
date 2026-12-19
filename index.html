@@ -1,7 +1,10 @@
 <!doctype html>
 <meta charset="utf-8" />
 <title>Al-Muhaqqiq</title>
-<h2>Fahad</h2>
+<select id="suspect">
+  <option value="fahad">Fahad</option>
+  <option value="sara">Sara</option>
+</select>
 <div id="log"></div>
 <input
   id="q"
@@ -10,8 +13,15 @@
 />
 <button onclick="ask()">Ask</button>
 <p id="tries"></p>
+
+<div id="guessBox" hidden>
+  <p>Who stole it?</p>
+  <button onclick="guess('fahad')">Fahad</button>
+  <button onclick="guess('sara')">Sara</button>
+  <p id="result"></p>
+</div>
 <script>
-  let lastId = "";
+  let lastIds = { fahad: "", sara: "" };
   let tries = 5;
   const log = document.getElementById("log");
   const triesText = document.getElementById("tries");
@@ -46,23 +56,35 @@
       }, 25);
     };
   }
+  async function guess(name) {
+    const r = await fetch("/guess?name=" + name);
+    const data = await r.json();
+    document.getElementById("result").textContent = data.correct
+      ? "Case solved!"
+      : "Wrong the thief escaped.";
+  }
   function ask() {
     const input = document.getElementById("q");
     const question = input.value.trim();
     if (!question || tries <= 0) return;
     input.value = "";
+    const select = document.getElementById("suspect");
+    const suspect = select.value;
+    const name = select.options[select.selectedIndex].text;
     addLine("You", question);
-    const reply = addLine("Fahad", "");
+    const reply = addLine(name, "");
     const write = typeInto(reply);
     let failed = false;
 
     const url =
       "/ask?question=" +
       encodeURIComponent(question) +
+      "&suspect=" +
+      suspect +
       "&last_id=" +
-      encodeURIComponent(lastId);
+      encodeURIComponent(lastIds[suspect]);
     const es = new EventSource(url);
-    es.addEventListener("id", (e) => (lastId = JSON.parse(e.data)));
+    es.addEventListener("id", (e) => (lastIds[suspect] = JSON.parse(e.data)));
     es.addEventListener("token", (e) => write(JSON.parse(e.data)));
     es.addEventListener("problem", (e) => {
       failed = true;
@@ -71,6 +93,7 @@
     es.addEventListener("done", () => {
       es.close();
       if (!failed) tries--;
+      if (tries <= 0) document.getElementById("guessBox").hidden = false;
       triesText.textContent = tries > 0 ? "Tries left: " + tries : "Game over";
     });
     es.onerror = () => es.close();
