@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Al-Muhaqqiq</title>
+<h2>Fahad</h2>
+<div id="log"></div>
+<input
+  id="q"
+  placeholder="Ask..."
+  onkeydown="if (event.key === 'Enter') ask();"
+/>
+<button onclick="ask()">Ask</button>
+<p id="tries"></p>
+<script>
+  let lastId = "";
+  let tries = 5;
+  const log = document.getElementById("log");
+  const triesText = document.getElementById("tries");
+  triesText.textContent = "Tries left: " + tries;
+
+  function addLine(who, text) {
+    const p = document.createElement("p");
+    p.dir = "auto";
+    const b = document.createElement("b");
+    b.textContent = who + ": ";
+    const span = document.createElement("span");
+    span.textContent = text;
+    p.append(b, span);
+    log.append(p);
+    return span;
+  }
+  function typeInto(span) {
+    let queue = "";
+    let running = false;
+    return (text) => {
+      queue += text;
+      if (running) return;
+      running = true;
+      const timer = setInterval(() => {
+        if (!queue) {
+          clearInterval(timer);
+          running = false;
+          return;
+        }
+        span.textContent += queue[0];
+        queue = queue.slice(1);
+      }, 25);
+    };
+  }
+  function ask() {
+    const input = document.getElementById("q");
+    const question = input.value.trim();
+    if (!question || tries <= 0) return;
+    input.value = "";
+    addLine("You", question);
+    const reply = addLine("Fahad", "");
+    const write = typeInto(reply);
+    let failed = false;
+
+    const url =
+      "/ask?question=" +
+      encodeURIComponent(question) +
+      "&last_id=" +
+      encodeURIComponent(lastId);
+    const es = new EventSource(url);
+    es.addEventListener("id", (e) => (lastId = JSON.parse(e.data)));
+    es.addEventListener("token", (e) => write(JSON.parse(e.data)));
+    es.addEventListener("problem", (e) => {
+      failed = true;
+      reply.textContent = JSON.parse(e.data);
+    });
+    es.addEventListener("done", () => {
+      es.close();
+      if (!failed) tries--;
+      triesText.textContent = tries > 0 ? "Tries left: " + tries : "Game over";
+    });
+    es.onerror = () => es.close();
+  }
+</script>
