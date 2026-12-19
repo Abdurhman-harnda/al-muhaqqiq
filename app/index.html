@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Al-Muhaqqiq</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0e0f13;
+        --panel: #171923;
+        --line: #2a2d3a;
+        --text: #e8e6e1;
+        --muted: #8b8f9c;
+        --accent: #e0a84a;
+        --accent-dark: #1a1608;
+        --you: #232636;
+        --them: #2b2412;
+        --danger: #e5484d;
+        --ok: #4cc38a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Tajawal", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 24px 16px 40px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 34px;
+        color: var(--accent);
+        letter-spacing: 1px;
+      }
+      .sub {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      select,
+      input,
+      button {
+        font: inherit;
+        color: var(--text);
+      }
+      select {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 12px;
+      }
+      .dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .dot.used {
+        background: transparent;
+        border: 1px solid var(--line);
+      }
+
+      #log {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 52vh;
+        overflow-y: auto;
+        padding: 16px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .empty {
+        margin: auto;
+        color: var(--muted);
+        text-align: center;
+      }
+      .msg {
+        margin: 0;
+        max-width: 82%;
+        padding: 8px 14px;
+        border-radius: 14px;
+        overflow-wrap: anywhere;
+      }
+      .msg b {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .msg.you {
+        align-self: flex-end;
+        background: var(--you);
+      }
+      .msg.them {
+        align-self: flex-start;
+        background: var(--them);
+        border: 1px solid #4a3a16;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      #q {
+        flex: 1;
+        min-width: 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 16px;
+      }
+      button {
+        cursor: pointer;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 16px;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-dark);
+        font-weight: 700;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--accent);
+      }
+      button:disabled,
+      input:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      #mic.listening {
+        border-color: var(--danger);
+        animation: pulse 1s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 0 12px rgba(229, 72, 77, 0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #mic.listening {
+          animation: none;
+        }
+      }
+
+      #guessBox {
+        margin-top: 20px;
+        padding: 20px;
+        text-align: center;
+        background: var(--panel);
+        border: 1px solid var(--accent);
+        border-radius: 14px;
+      }
+      #guessBox[hidden] {
+        display: none;
+      }
+      #guessBox p {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+      #guessBox .choices {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+      #result {
+        margin-top: 16px;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      #result.win {
+        color: var(--ok);
+      }
+      #result.lose {
+        color: var(--danger);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>المحقق</h1>
+        <p class="sub">Al-Muhaqqiq · Question the suspects. Find the thief.</p>
+      </header>
+
+      <div class="bar">
+        <select id="suspect" aria-label="Choose a suspect">
+          <option value="fahad">Fahad</option>
+          <option value="sara">Sara</option>
+        </select>
+        <div class="dots" id="tries"></div>
+      </div>
+
+      <div id="log">
+        <p class="empty" id="empty">
+          Choose a suspect and start asking.<br />اختر مشتبه وابدأ التحقيق
+        </p>
+      </div>
+
+      <div class="row">
+        <input
+          id="q"
+          placeholder="Ask / اسأل..."
+          autocomplete="off"
+          onkeydown="if (event.key === 'Enter') ask();"
+        />
+        <button id="mic" onclick="listen()" aria-label="Speak your question">
+          🎤
+        </button>
+        <button class="primary" id="askBtn" onclick="ask()">Ask</button>
+      </div>
+
+      <div id="guessBox" hidden>
+        <p>Who stole it? · من السارق؟</p>
+        <div class="choices">
+          <button onclick="guess('fahad')">Fahad</button>
+          <button onclick="guess('sara')">Sara</button>
+        </div>
+        <div id="result"></div>
+      </div>
+    </main>
+
+    <script>
+      const MAX_TRIES = 5;
+      const lastIds = { fahad: "", sara: "" };
+      const voices = { fahad: "حامد", sara: "زارية" };
+      let tries = MAX_TRIES;
+      let currentAudio = null;
+      let arVoices = [];
+
+      const log = document.getElementById("log");
+      const triesBox = document.getElementById("tries");
+      const mic = document.getElementById("mic");
+
+      function renderTries() {
+        triesBox.replaceChildren();
+        for (let i = 0; i < MAX_TRIES; i++) {
+          const d = document.createElement("span");
+          d.className = i < tries ? "dot" : "dot used";
+          triesBox.append(d);
+        }
+      }
+      renderTries();
+
+      function addLine(who, text, cls) {
+        const empty = document.getElementById("empty");
+        if (empty) empty.remove();
+        const p = document.createElement("p");
+        p.className = "msg " + cls;
+        p.dir = "auto";
+        const b = document.createElement("b");
+        b.textContent = who;
+        const span = document.createElement("span");
+        span.textContent = text;
+        p.append(b, span);
+        log.append(p);
+        log.scrollTop = log.scrollHeight;
+        return span;
+      }
+
+      function typeInto(span) {
+        let queue = "";
+        let running = false;
+        return (text) => {
+          queue += text;
+          if (running) return;
+          running = true;
+          const timer = setInterval(() => {
+            if (!queue) {
+              clearInterval(timer);
+              running = false;
+              return;
+            }
+            span.textContent += queue[0];
+            queue = queue.slice(1);
+            log.scrollTop = log.scrollHeight;
+          }, 25);
+        };
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) mic.hidden = true;
+
+      function listen() {
+        if (!SR) return;
+        const rec = new SR();
+        rec.lang = "ar-SA";
+        rec.onstart = () => mic.classList.add("listening");
+        rec.onend = () => mic.classList.remove("listening");
+        rec.onresult = (e) => {
+          document.getElementById("q").value = e.results[0][0].transcript;
+          ask();
+        };
+        rec.start();
+      }
+
+      function loadVoices() {
+        arVoices = speechSynthesis
+          .getVoices()
+          .filter((v) => v.lang.replace("_", "-") === "ar-SA");
+      }
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
+
+      function speakBrowser(text, suspect) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const v =
+          arVoices.find((x) => x.name.includes(voices[suspect])) ||
+          arVoices.find((x) => x.name.includes("Natural"));
+        if (v) {
+          u.voice = v;
+          u.lang = v.lang;
+        } else {
+          u.lang = /[\u0600-\u06FF]/.test(text) ? "ar-SA" : "en-US";
+        }
+        speechSynthesis.speak(u);
+      }
+
+      async function speak(text, suspect) {
+        speechSynthesis.cancel();
+        if (currentAudio) currentAudio.pause();
+        try {
+          const r = await fetch(
+            "/speak?suspect=" + suspect + "&text=" + encodeURIComponent(text),
+          );
+          if (!r.ok) throw new Error("voice failed");
+          const blob = await r.blob();
+          currentAudio = new Audio(URL.createObjectURL(blob));
+          await currentAudio.play();
+        } catch (err) {
+          speakBrowser(text, suspect);
+        }
+      }
+
+      function endGame() {
+        document.getElementById("q").disabled = true;
+        document.getElementById("askBtn").disabled = true;
+        mic.disabled = true;
+        document.getElementById("guessBox").hidden = false;
+      }
+
+      async function guess(name) {
+        const r = await fetch("/guess?name=" + name);
+        const data = await r.json();
+        const result = document.getElementById("result");
+        result.textContent = data.correct
+          ? "Case solved! 🎉"
+          : "Wrong, the thief escaped.";
+        result.className = data.correct ? "win" : "lose";
+      }
+
+      function ask() {
+        const input = document.getElementById("q");
+        const question = input.value.trim();
+        if (!question || tries <= 0) return;
+        input.value = "";
+
+        const select = document.getElementById("suspect");
+        const suspect = select.value;
+        const name = select.options[select.selectedIndex].text;
+
+        speechSynthesis.cancel();
+        if (currentAudio) currentAudio.pause();
+        addLine("You", question, "you");
+        const reply = addLine(name, "", "them");
+        reply.textContent = "...";
+        const write = typeInto(reply);
+        let failed = false;
+        let full = "";
+
+        const url =
+          "/ask?question=" +
+          encodeURIComponent(question) +
+          "&suspect=" +
+          suspect +
+          "&last_id=" +
+          encodeURIComponent(lastIds[suspect]);
+
+        const es = new EventSource(url);
+        es.addEventListener(
+          "id",
+          (e) => (lastIds[suspect] = JSON.parse(e.data)),
+        );
+        es.addEventListener("token", (e) => {
+          const piece = JSON.parse(e.data);
+          if (!full) reply.textContent = "";
+          full += piece;
+          write(piece);
+        });
+        es.addEventListener("problem", (e) => {
+          failed = true;
+          reply.textContent = JSON.parse(e.data);
+        });
+        es.addEventListener("done", () => {
+          es.close();
+          if (!failed) {
+            speak(full, suspect);
+            tries--;
+          }
+          renderTries();
+          if (tries <= 0) endGame();
+        });
+        es.onerror = () => es.close();
+      }
+    </script>
+  </body>
+</html>

@@ -1,17 +1,20 @@
 import json
+from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer("al-muhaqqiq")
 
+CASE = Path(__file__).parent.parent / "app" / "case.json"
+
 
 def load():
-    with open("../case.json", encoding="utf-8") as f:
+    with open(CASE, encoding="utf-8") as f:
         return json.load(f)
 
 
 def save(facts):
-    with open("../case.json", "w", encoding="utf-8") as f:
+    with open(CASE, "w", encoding="utf-8") as f:
         json.dump(facts, f, ensure_ascii=False, indent=4)
 
 

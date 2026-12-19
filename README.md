@@ -35,3 +35,5 @@ Findings:
 ## Model test
 gemini-3.6-flash took about 245s per answer; gemini-3.5-flash-lite about 6s.
 The game uses flash-lite.
+
+python -m uvicorn app.api:app --reload
