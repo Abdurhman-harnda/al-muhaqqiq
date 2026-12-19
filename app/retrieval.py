@@ -28,6 +28,8 @@ def similarity(a, b):
 
 case_file = load()
 vectors = [embed(item["fact"]) for item in case_file]
+PROOF = {item["fact"]: item.get("proves", False) for item in case_file}
+AR = {item["fact"]: item.get("ar", item["fact"]) for item in case_file}
 
 
 def find_facts(question):

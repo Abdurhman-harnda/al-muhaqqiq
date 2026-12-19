@@ -1,52 +1,28 @@
 [
     {
         "fact": "Fahad's shift ended at 9 pm.",
-        "words": [
-            "shift",
-            "work",
-            "time",
-            "finish",
-            "hours"
-        ]
+        "ar": "انتهى دوام فهد الساعة ٩ مساءً.",
+        "words": ["shift", "work", "time", "finish", "hours", "دوام", "شغل", "طلعت", "خلصت", "وقت"]
     },
     {
         "fact": "A neighbor saw someone near the shop at 11 pm.",
-        "words": [
-            "neighbor",
-            "saw",
-            "see",
-            "seen",
-            "outside",
-            "witness"
-        ]
+        "ar": "شاهد جار شخصاً قرب المحل الساعة ١١ مساءً.",
+        "words": ["neighbor", "saw", "see", "seen", "outside", "witness", "جار", "جيران", "شاهد", "شافك", "شافوك", "برا"]
     },
     {
-        "fact": "Fahad's fingerprints were found on the safe.",
-        "words": [
-            "fingerprint",
-            "print",
-            "safe",
-            "vault",
-            "hands",
-            "touch"
-        ]
+        "fact": "Fahad's fingerprints were found inside the safe, a place no worker ever touches.",
+        "ar": "وُجدت بصمات فهد داخل الخزنة، مكان لا يلمسه أي عامل.",
+        "proves": true,
+        "words": ["fingerprint", "print", "safe", "vault", "hands", "touch", "بصم", "خزن", "خزين", "لمست"]
     },
     {
         "fact": "The camera in the street was broken that night.",
-        "words": [
-            "camera",
-            "video",
-            "record",
-            "footage"
-        ]
+        "ar": "كاميرا الشارع كانت معطلة تلك الليلة.",
+        "words": ["camera", "video", "record", "footage", "كامير", "فيديو", "تسجيل", "مراقب"]
     },
     {
         "fact": "The shop log shows the safe was opened at 11:10 pm.",
-        "words": [
-            "log",
-            "open",
-            "vault",
-            "night"
-        ]
+        "ar": "سجل المحل يُظهر أن الخزنة فُتحت الساعة ١١:١٠ مساءً.",
+        "words": ["log", "open", "night", "سجل", "فتح", "انفتح", "الليل", "ليل"]
     }
 ]

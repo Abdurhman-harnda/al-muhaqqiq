@@ -3,279 +3,2168 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Al-Muhaqqiq</title>
+    <title>Al-Muhaqqiq · المحقق</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #0e0f13;
-        --panel: #171923;
-        --line: #2a2d3a;
-        --text: #e8e6e1;
-        --muted: #8b8f9c;
-        --accent: #e0a84a;
-        --accent-dark: #1a1608;
-        --you: #232636;
-        --them: #2b2412;
-        --danger: #e5484d;
-        --ok: #4cc38a;
+        --paper: #f3ecde;
+        --paper-deep: #e7dcc5;
+        --paper-card: #fbf7ef;
+        --ink: #1b1714;
+        --ink-soft: #5c5348;
+        --brass: #9a6b26;
+        --brass-bright: #c58e34;
+        --wax: #9e2a2b;
+        --wax-soft: #c93b3c;
+        --line: #d4c5a9;
+        --line-dark: #b9a684;
+        --you-bg: #e3ece8;
+        --you-line: #9dc2b3;
+        --them-bg: #f6e6c8;
+        --them-line: #d4b172;
+        --mono: "IBM Plex Mono", monospace;
+        --arabic: "Noto Naskh Arabic", Georgia, serif;
+        --calligraphy: "Aref Ruqaa", Georgia, serif;
+        --dir: 1;
+      }
+      html[dir="rtl"] {
+        --dir: -1;
       }
       * {
         box-sizing: border-box;
       }
+      [hidden] {
+        display: none !important;
+      }
       body {
         margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Tajawal", system-ui, sans-serif;
-        font-size: 17px;
-        line-height: 1.6;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: var(--arabic);
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-x: hidden;
+        background:
+          radial-gradient(
+            circle at 12% 8%,
+            rgba(197, 142, 52, 0.14),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 88% 92%,
+            rgba(158, 42, 43, 0.08),
+            transparent 45%
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(27, 23, 20, 0.018) 0,
+            rgba(27, 23, 20, 0.018) 1px,
+            transparent 1px,
+            transparent 28px
+          ),
+          var(--paper);
       }
       main {
-        max-width: 720px;
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 24px 16px 40px;
+        padding: 18px 18px 40px;
       }
-      header {
-        text-align: center;
-        margin-bottom: 20px;
+      main header,
+      .layout > .box,
+      .teaser {
+        animation: riseIn 0.7s cubic-bezier(0.2, 1, 0.3, 1) both;
+        animation-delay: calc(var(--n, 0) * 110ms);
       }
-      h1 {
-        margin: 0;
-        font-size: 34px;
-        color: var(--accent);
-        letter-spacing: 1px;
+      main.pre header,
+      main.pre .layout > .box,
+      main.pre .teaser {
+        animation: none;
+        opacity: 0;
       }
-      .sub {
-        margin: 4px 0 0;
-        color: var(--muted);
-        font-size: 15px;
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translateY(26px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
 
-      .bar {
+      /* language switch transition */
+      ::view-transition-old(root) {
+        animation: 0.35s ease both vtOut;
+      }
+      ::view-transition-new(root) {
+        animation: 0.5s ease both vtIn;
+      }
+      @keyframes vtOut {
+        to {
+          opacity: 0;
+          filter: blur(10px);
+          transform: scale(0.985);
+        }
+      }
+      @keyframes vtIn {
+        from {
+          opacity: 0;
+          filter: blur(10px);
+          transform: scale(1.015);
+        }
+      }
+
+      #motes {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #motes i {
+        position: absolute;
+        bottom: -12px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(197, 142, 52, 0.55),
+          transparent 70%
+        );
+        animation: mote linear infinite;
+      }
+      @keyframes mote {
+        from {
+          transform: translate(0, 0);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        to {
+          transform: translate(var(--sx), -105vh);
+          opacity: 0;
+        }
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 20px;
+        margin-bottom: 18px;
+        position: relative;
+        background: var(--paper-card);
+        border: 1.5px solid var(--line-dark);
+        border-radius: 4px;
+        box-shadow:
+          0 2px 0 var(--line-dark),
+          0 10px 24px rgba(27, 23, 20, 0.07);
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px dashed var(--line);
+        pointer-events: none;
+        border-radius: 2px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand h1 {
+        margin: 0;
+        font-family: var(--calligraphy);
+        font-size: 36px;
+        line-height: 1.6;
+        color: var(--wax);
+      }
+      .brand .sub {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-soft);
+        letter-spacing: 0.6px;
+      }
+      html[dir="rtl"] .brand .sub {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 14px;
+      }
+      .header-tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+        flex-wrap: wrap;
+      }
+      .wax-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(158, 42, 43, 0.1);
+        border: 1px solid rgba(158, 42, 43, 0.35);
+        color: var(--wax);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+      }
+      html[dir="rtl"] .wax-badge {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 13px;
+      }
+      .wax-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--wax);
+        animation: sealPulse 2.2s ease-in-out infinite;
+      }
+      @keyframes sealPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.35);
+          opacity: 0.55;
+        }
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      html[dir="rtl"] h2 {
+        letter-spacing: 0;
+        font-family: var(--arabic);
+        font-size: 14px;
+      }
+
+      button,
+      input {
+        font: inherit;
+        color: var(--ink);
+      }
+      button {
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        background: var(--paper-card);
+        border: 1.5px solid var(--line-dark);
+        border-radius: 6px;
+        padding: 9px 15px;
+        transition:
+          transform 0.14s cubic-bezier(0.2, 1, 0.3, 1),
+          box-shadow 0.18s,
+          border-color 0.18s,
+          background 0.18s;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--brass);
+        transform: translateY(-1px);
+        box-shadow: 0 3px 0 var(--line-dark);
+      }
+      button:active:not(:disabled) {
+        transform: translateY(1px);
+        box-shadow: none;
+      }
+      button:disabled,
+      input:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+      }
+      button.primary {
+        background: var(--wax);
+        border-color: #761c1d;
+        color: #fbf7ef;
+        font-weight: 700;
+        box-shadow: 0 3px 0 #5b1415;
+      }
+      button.primary:hover:not(:disabled) {
+        background: var(--wax-soft);
+      }
+      button.primary::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 40%;
+        left: -60%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(255, 255, 255, 0.28),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: shine 3.5s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes shine {
+        0%,
+        60% {
+          left: -60%;
+        }
+        100% {
+          left: 140%;
+        }
+      }
+      button.big {
+        padding: 13px 30px;
+        font-size: 17px;
+        border-radius: 8px;
+      }
+      button.icon-btn {
+        padding: 7px 11px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--brass-bright);
+        outline-offset: 2px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 336px;
+        grid-template-areas: "chat suspects" "chat evidence";
+        grid-template-rows: auto 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          grid-template-areas: "suspects" "chat" "evidence";
+          grid-template-rows: auto;
+        }
+      }
+      .box {
+        background: var(--paper-card);
+        border: 1.5px solid var(--line-dark);
+        border-radius: 6px;
+        padding: 16px;
+        box-shadow:
+          0 2px 0 var(--line-dark),
+          0 12px 26px rgba(27, 23, 20, 0.08);
+      }
+      .chat {
+        grid-area: chat;
+        display: flex;
+        flex-direction: column;
+      }
+      .suspects-box {
+        grid-area: suspects;
+      }
+      .evidence-box {
+        grid-area: evidence;
+      }
+
+      .chat-head {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
+        padding-bottom: 10px;
         margin-bottom: 12px;
+        border-bottom: 1px dashed var(--line-dark);
       }
-      select,
-      input,
-      button {
-        font: inherit;
-        color: var(--text);
+      #who {
+        font-weight: 700;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
-      select {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 8px 12px;
+      #who::before {
+        content: "✒";
+        color: var(--brass);
+      }
+      .tries-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .tries-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+      html[dir="rtl"] .tries-label {
+        font-family: var(--arabic);
+        font-size: 13px;
+        letter-spacing: 0;
       }
       .dots {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
       }
       .dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--accent);
+        width: 15px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--brass-bright);
+        border: 1px solid var(--brass);
+        transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .dot.used {
         background: transparent;
-        border: 1px solid var(--line);
+        border-style: dashed;
+        border-color: var(--line-dark);
+        transform: scale(0.85);
       }
 
       #log {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        height: 52vh;
+        gap: 12px;
+        height: 54vh;
+        min-height: 320px;
         overflow-y: auto;
         padding: 16px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 14px;
+        background: var(--paper);
+        border: 1px solid var(--line-dark);
+        border-radius: 4px;
+        box-shadow: inset 0 2px 8px rgba(27, 23, 20, 0.06);
       }
       .empty {
         margin: auto;
-        color: var(--muted);
+        color: var(--ink-soft);
         text-align: center;
+        max-width: 360px;
+        font-size: 15px;
+      }
+      .empty::before {
+        content: "✦";
+        display: block;
+        font-size: 24px;
+        color: var(--brass);
+        margin-bottom: 6px;
+        animation: spinSlow 14s linear infinite;
+      }
+      @keyframes spinSlow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .divider {
+        align-self: center;
+        margin: 4px 0;
+        padding: 2px 12px;
+        border-radius: 999px;
+        background: var(--paper-deep);
+        border: 1px solid var(--line-dark);
+        color: var(--ink-soft);
+        font-size: 12px;
+        animation: linePop 0.25s ease-out;
+      }
+      @keyframes linePop {
+        from {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
       .msg {
         margin: 0;
         max-width: 82%;
-        padding: 8px 14px;
-        border-radius: 14px;
+        padding: 10px 14px;
+        border-radius: 8px;
         overflow-wrap: anywhere;
+        animation: msgSlide 0.28s cubic-bezier(0.2, 1, 0.3, 1);
+        transition: box-shadow 0.3s;
+      }
+      @keyframes msgSlide {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
       .msg b {
+        display: flex;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+        color: var(--ink-soft);
+      }
+      .msg span.txt {
         display: block;
-        font-size: 12px;
-        color: var(--muted);
       }
       .msg.you {
         align-self: flex-end;
-        background: var(--you);
+        background: var(--you-bg);
+        border: 1px solid var(--you-line);
       }
       .msg.them {
         align-self: flex-start;
-        background: var(--them);
-        border: 1px solid #4a3a16;
+        background: var(--them-bg);
+        border: 1px solid var(--them-line);
+      }
+      .msg.talking {
+        box-shadow: 0 0 0 3px rgba(197, 142, 52, 0.22);
+      }
+
+      .eq {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 20px;
+      }
+      .eq i {
+        width: 3px;
+        height: 100%;
+        background: var(--brass);
+        border-radius: 2px;
+        transform-origin: bottom;
+        animation: eqBar 0.9s ease-in-out infinite;
+      }
+      .eq i:nth-child(2) {
+        animation-delay: 0.12s;
+      }
+      .eq i:nth-child(3) {
+        animation-delay: 0.24s;
+      }
+      .eq i:nth-child(4) {
+        animation-delay: 0.36s;
+      }
+      .eq i:nth-child(5) {
+        animation-delay: 0.48s;
+      }
+      @keyframes eqBar {
+        0%,
+        100% {
+          transform: scaleY(0.25);
+        }
+        50% {
+          transform: scaleY(1);
+        }
+      }
+      .eq.mini {
+        display: none;
+        height: 12px;
+        margin-inline-start: 8px;
+      }
+      .msg.talking .eq.mini {
+        display: inline-flex;
       }
 
       .row {
         display: flex;
         gap: 8px;
         margin-top: 12px;
+        align-items: center;
       }
       #q {
         flex: 1;
         min-width: 0;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 12px 14px;
+        background: var(--paper);
+        border: 1.5px solid var(--line-dark);
+        border-radius: 6px;
+        padding: 11px 14px;
         font-size: 16px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
       }
-      button {
-        cursor: pointer;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 12px 16px;
+      #q:focus {
+        outline: none;
+        border-color: var(--brass);
+        box-shadow: 0 0 0 3px rgba(197, 142, 52, 0.2);
       }
-      button.primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--accent-dark);
-        font-weight: 700;
+      .mic {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex: none;
       }
-      button:hover:not(:disabled) {
-        border-color: var(--accent);
+      .mic svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
       }
-      button:disabled,
-      input:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
+      .mic.listening {
+        border-color: var(--wax);
+        color: var(--wax);
+        background: rgba(158, 42, 43, 0.12);
+        animation: micPing 1s infinite;
       }
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-
-      #mic.listening {
-        border-color: var(--danger);
-        animation: pulse 1s infinite;
-      }
-      @keyframes pulse {
+      @keyframes micPing {
         0% {
-          box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.6);
+          box-shadow: 0 0 0 0 rgba(158, 42, 43, 0.5);
         }
         100% {
-          box-shadow: 0 0 0 12px rgba(229, 72, 77, 0);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #mic.listening {
-          animation: none;
+          box-shadow: 0 0 0 12px rgba(158, 42, 43, 0);
         }
       }
 
-      #guessBox {
-        margin-top: 20px;
-        padding: 20px;
-        text-align: center;
-        background: var(--panel);
-        border: 1px solid var(--accent);
-        border-radius: 14px;
-      }
-      #guessBox[hidden] {
-        display: none;
-      }
-      #guessBox p {
-        margin: 0 0 12px;
-        font-size: 20px;
-      }
-      #guessBox .choices {
+      .suspect {
         display: flex;
-        justify-content: center;
+        align-items: center;
         gap: 12px;
+        width: 100%;
+        text-align: start;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: var(--paper);
+        border: 1.5px solid var(--line-dark);
       }
-      #result {
-        margin-top: 16px;
-        font-size: 22px;
+      .suspect.active {
+        background: var(--them-bg);
+        border-color: var(--brass);
+        box-shadow: 0 3px 0 var(--brass);
+      }
+      .avatar {
+        flex: none;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--line-dark);
+        background: var(--paper-deep);
+        transition:
+          border-color 0.2s,
+          transform 0.25s;
+      }
+      .suspect.active .avatar {
+        border-color: var(--brass);
+        transform: scale(1.04);
+      }
+      .avatar svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .char-body {
+        animation: breathe 3.6s ease-in-out infinite;
+      }
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(1.4px);
+        }
+      }
+      .eye-lid {
+        transform-origin: center;
+        transform-box: fill-box;
+        animation: blinkEye 4.8s infinite;
+      }
+      .suspect[data-id="sara"] .eye-lid {
+        animation-delay: 1.9s;
+      }
+      @keyframes blinkEye {
+        0%,
+        94%,
+        100% {
+          transform: scaleY(1);
+        }
+        97% {
+          transform: scaleY(0.12);
+        }
+      }
+      .mouth {
+        transform-origin: center;
+        transform-box: fill-box;
+      }
+      .suspect.speaking .avatar {
+        border-color: var(--wax);
+        animation: portraitBounce 0.45s ease-in-out infinite alternate;
+      }
+      .suspect.speaking .mouth {
+        animation: talkJaw 0.22s ease-in-out infinite alternate;
+      }
+      @keyframes portraitBounce {
+        from {
+          transform: scale(1.03) rotate(-1deg);
+        }
+        to {
+          transform: scale(1.08) rotate(1.5deg);
+        }
+      }
+      @keyframes talkJaw {
+        from {
+          transform: scaleY(0.7);
+        }
+        to {
+          transform: scaleY(1.85);
+        }
+      }
+      .suspect-info b {
+        display: block;
+        font-size: 16px;
+        line-height: 1.2;
+      }
+      .suspect-info small {
+        display: block;
+        color: var(--ink-soft);
+        font-size: 12.5px;
+      }
+      .accuse-btn {
+        width: 100%;
+        margin-top: 6px;
+        border-color: var(--wax);
+        color: var(--wax);
         font-weight: 700;
       }
-      #result.win {
-        color: var(--ok);
+      .accuse-btn:hover:not(:disabled) {
+        background: rgba(158, 42, 43, 0.09);
+        box-shadow: 0 3px 0 var(--wax);
       }
-      #result.lose {
-        color: var(--danger);
+
+      #evidence {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #evidence li {
+        position: relative;
+        padding: 10px 26px;
+        border-radius: 4px;
+        background: var(--paper);
+        border: 1px solid var(--line-dark);
+        font-size: 14.5px;
+        animation: pinDrop 0.38s cubic-bezier(0.2, 1.35, 0.35, 1);
+      }
+      #evidence li::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 9px;
+        top: 15px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #f3d28a, var(--brass));
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+      #evidence li.decisive {
+        background: var(--them-bg);
+        border: 1.5px solid var(--wax);
+      }
+      #evidence li.decisive::after {
+        background: radial-gradient(circle at 30% 30%, #ff8587, var(--wax));
+      }
+      #evidence li.decisive::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--wax);
+        letter-spacing: 0.7px;
+      }
+      #evidence li.none {
+        color: var(--ink-soft);
+        border-style: dashed;
+        padding: 14px 12px;
+        text-align: center;
+      }
+      #evidence li.none::after {
+        display: none;
+      }
+      #evidence li.static {
+        animation: none;
+      }
+      @keyframes pinDrop {
+        from {
+          opacity: 0;
+          transform: translateY(-16px) scale(1.12) rotate(3deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* Steam teaser */
+      .teaser {
+        --n: 4;
+        position: relative;
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        background: linear-gradient(120deg, #1b1714, #2b211a);
+        color: #f7ebd7;
+        border: 1.5px solid var(--brass);
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 12px 26px rgba(27, 23, 20, 0.18);
+      }
+      .teaser::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 30%;
+        left: -40%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(251, 227, 167, 0.14),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: shine 5s ease-in-out infinite;
+      }
+      .ribbon {
+        flex: none;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--wax);
+        font-family: var(--mono);
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 12px;
+        animation: sealPulse 2.4s ease-in-out infinite;
+      }
+      html[dir="rtl"] .ribbon {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 15px;
+      }
+      .teaser b {
+        display: block;
+        font-size: 17px;
+        color: #fbe3a7;
+      }
+      .teaser p {
+        margin: 2px 0 0;
+        color: #d8c8a8;
+        font-size: 14.5px;
+      }
+      @media (max-width: 640px) {
+        .teaser {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      /* accuse dossier */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        overflow-y: auto;
+        background: rgba(27, 23, 20, 0.62);
+        backdrop-filter: blur(5px);
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s ease;
+      }
+      .overlay.leaving {
+        opacity: 0;
+        transform: scale(1.04);
+        pointer-events: none;
+      }
+      .folder {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        padding: 30px 28px 26px;
+        text-align: center;
+        background: var(--paper-card);
+        border: 2px solid var(--line-dark);
+        border-radius: 6px;
+        box-shadow:
+          0 4px 0 var(--brass),
+          0 26px 60px rgba(27, 23, 20, 0.42);
+        animation: folderOpen 0.5s cubic-bezier(0.18, 1, 0.32, 1);
+      }
+      @keyframes folderOpen {
+        from {
+          opacity: 0;
+          transform: translateY(24px) rotate(-1.5deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .wax-seal {
+        position: absolute;
+        top: -20px;
+        inset-inline-end: 24px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(
+          circle at 32% 30%,
+          #c84647,
+          var(--wax) 68%,
+          #6d1819
+        );
+        color: #f7ebd7;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        border: 2px solid #5b1314;
+        box-shadow: 0 5px 12px rgba(27, 23, 20, 0.35);
+        transform: rotate(12deg);
+      }
+      .kicker {
+        margin: 0 0 6px;
+        font-family: var(--mono);
+        color: var(--brass);
+        letter-spacing: 2px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      html[dir="rtl"] .kicker {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 14px;
+      }
+      .accuse-title {
+        margin: 6px 0 0;
+        display: block;
+        border: none;
+        font-family: var(--arabic);
+        font-size: 24px;
+        color: var(--ink);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .choices {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin: 20px 0;
+      }
+      .choices button {
+        min-width: 140px;
+        font-weight: 700;
+        font-size: 17px;
+        padding: 12px 16px;
+      }
+
+      /* story splash */
+      .story-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        display: grid;
+        place-items: start center;
+        overflow: hidden;
+        color: #f7ebd7;
+        background: #0d0a08;
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease,
+          filter 0.8s ease;
+      }
+      .story-screen.leaving {
+        opacity: 0;
+        transform: scale(1.08);
+        filter: blur(12px);
+        pointer-events: none;
+      }
+      .sbg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 64%;
+        opacity: 0.7;
+        animation: kenburns 26s ease-in-out infinite alternate;
+      }
+      @keyframes kenburns {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.07);
+        }
+      }
+      .sshade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(13, 10, 8, 0.82),
+          rgba(13, 10, 8, 0.25) 55%,
+          rgba(13, 10, 8, 0.7)
+        );
+      }
+      .stop {
+        position: absolute;
+        top: 16px;
+        inset-inline: 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        z-index: 3;
+      }
+      .stop button {
+        background: rgba(247, 235, 215, 0.08);
+        color: #f7ebd7;
+        border-color: rgba(247, 235, 215, 0.3);
+        backdrop-filter: blur(4px);
+      }
+      .sbody {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        width: 100%;
+        padding: clamp(70px, 13vh, 140px) 80px 0;
+        text-align: center;
+      }
+      @media (max-width: 640px) {
+        .sbody {
+          padding-inline: 24px;
+        }
+      }
+      .skicker {
+        font-family: var(--mono);
+        letter-spacing: 3px;
+        color: var(--brass-bright);
+        font-size: 13px;
+        margin: 0 0 14px;
+        animation: fadeUp 0.8s both;
+      }
+      html[dir="rtl"] .skicker {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 16px;
+      }
+      .stext {
+        font-size: clamp(22px, 3.6vw, 32px);
+        line-height: 1.75;
+        margin: 0;
+        text-shadow: 0 2px 18px #000;
+      }
+      .stext.tag {
+        font-size: clamp(17px, 2.4vw, 22px);
+        color: #e5d5b6;
+        margin-top: 0;
+      }
+      .w {
+        display: inline-block;
+        margin-inline-end: 0.3em;
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(6px);
+        animation: wordIn 0.6s forwards;
+        animation-delay: var(--d);
+      }
+      @keyframes wordIn {
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .stitle {
+        margin: 0;
+        font-family: var(--calligraphy);
+        font-size: clamp(78px, 15vw, 150px);
+        line-height: 1.5;
+        background: linear-gradient(
+          100deg,
+          #c58e34 20%,
+          #fbe3a7 40%,
+          #c58e34 60%
+        );
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation:
+          shimmer 4s linear infinite,
+          titleIn 1.2s cubic-bezier(0.2, 1, 0.3, 1) both;
+      }
+      @keyframes shimmer {
+        to {
+          background-position: -200% 0;
+        }
+      }
+      @keyframes titleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.85);
+          filter: blur(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--brass-bright);
+        color: #fbe3a7;
+        background: rgba(197, 142, 52, 0.14);
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 1.4px;
+        animation: fadeUp 0.8s 1.4s both;
+      }
+      html[dir="rtl"] .pill {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 15px;
+      }
+      .sctl {
+        position: absolute;
+        bottom: 28px;
+        inset-inline: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        z-index: 3;
+      }
+      .sdots {
+        display: flex;
+        gap: 8px;
+      }
+      .sdots i {
+        width: 26px;
+        height: 3px;
+        background: rgba(247, 235, 215, 0.25);
+        border-radius: 2px;
+        transition: all 0.35s;
+      }
+      .sdots i.on {
+        background: var(--brass-bright);
+        width: 44px;
+      }
+      .arr {
+        width: 18px;
+        height: 18px;
+        margin-inline-start: 8px;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        animation: nudge 1.4s ease-in-out infinite;
+      }
+      html[dir="rtl"] .arr {
+        scale: -1 1;
+      }
+      @keyframes nudge {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(calc(5px * var(--dir)));
+        }
+      }
+      .sarrow {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        z-index: 3;
+        width: 54px;
+        height: 54px;
+        padding: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(247, 235, 215, 0.1);
+        color: #f7ebd7;
+        border: 1px solid rgba(247, 235, 215, 0.35);
+        backdrop-filter: blur(4px);
+      }
+      .sarrow svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      html[dir="rtl"] .sarrow svg {
+        scale: -1 1;
+      }
+      .sarrow.prev {
+        inset-inline-start: 18px;
+      }
+      .sarrow.next {
+        inset-inline-end: 18px;
+        animation: nudge 1.6s ease-in-out infinite;
+      }
+      .sarrow.off {
+        visibility: hidden;
+      }
+      @media (max-width: 640px) {
+        .sarrow {
+          top: auto;
+          bottom: 90px;
+          translate: none;
+          width: 46px;
+          height: 46px;
+        }
+      }
+
+      /* verdict */
+      .verdict {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: #000;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 0.9s ease;
+      }
+      .verdict.on {
+        opacity: 1;
+      }
+      .vblur {
+        position: absolute;
+        inset: -12%;
+        width: 124%;
+        height: 124%;
+        object-fit: cover;
+        filter: blur(28px) brightness(0.45);
+        transition: filter 3.5s ease;
+      }
+      .vbg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: filter 3.5s ease;
+      }
+      .verdict.lose.on .vbg {
+        filter: grayscale(0.8) brightness(0.55);
+      }
+      .verdict.lose.on .vblur {
+        filter: blur(28px) grayscale(0.8) brightness(0.3);
+      }
+      .vshade {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 55%,
+          rgba(0, 0, 0, 0.6)
+        );
+        pointer-events: none;
+      }
+      .vcontent {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        padding: clamp(18px, 5vh, 46px) 24px clamp(16px, 4vh, 34px);
+      }
+      .vtop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .vbottom {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding-top: 50px;
+        margin-bottom: -6px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+      }
+      .stamp {
+        --c: #ff5a5e;
+        position: relative;
+        opacity: 0;
+        padding: 10px 30px;
+        border: 7px double var(--c);
+        border-radius: 10px;
+        color: var(--c);
+        font-family: var(--mono);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 4px;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(3px);
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+        transform: scale(3.4) rotate(-20deg);
+      }
+      .verdict.lose .stamp {
+        --c: #eadbbb;
+      }
+      .stamp span {
+        display: block;
+        font-size: clamp(30px, 7vw, 72px);
+        line-height: 1.25;
+      }
+      .stamp small {
+        display: block;
+        font-size: clamp(13px, 2.2vw, 22px);
+        letter-spacing: 6px;
+      }
+      html[dir="rtl"] .stamp {
+        font-family: var(--calligraphy);
+        letter-spacing: 0;
+      }
+      html[dir="rtl"] .stamp small {
+        letter-spacing: 0;
+        font-family: var(--arabic);
+      }
+      .stamp.slam {
+        animation: slam 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) forwards;
+      }
+      @keyframes slam {
+        0% {
+          opacity: 0;
+          transform: scale(3.4) rotate(-20deg);
+        }
+        60% {
+          opacity: 1;
+          transform: scale(0.93) rotate(-5deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(-5deg);
+        }
+      }
+      .stamp::after {
+        content: "";
+        position: absolute;
+        inset: -10px;
+        border-radius: 16px;
+        border: 3px solid var(--c);
+        opacity: 0;
+      }
+      .stamp.slam::after {
+        animation: shock 0.8s ease-out 0.35s;
+      }
+      @keyframes shock {
+        from {
+          opacity: 0.85;
+          transform: scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: scale(1.8);
+        }
+      }
+      .vline {
+        margin: 0;
+        max-width: 620px;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: all 0.8s ease;
+        color: #f7ebd7;
+        font-size: clamp(18px, 2.8vw, 26px);
+        text-shadow: 0 2px 14px #000;
+      }
+      .vbtns {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: all 0.8s ease 0.3s;
+      }
+      .vsoon {
+        margin: 0;
+        max-width: 560px;
+        opacity: 0;
+        transition: opacity 0.8s ease 0.6s;
+        color: #e5d5b6;
+        font-size: 14px;
+      }
+      .vcontent.show .vline,
+      .vcontent.show .vbtns {
+        opacity: 1;
+        transform: none;
+      }
+      .vcontent.show .vsoon {
+        opacity: 0.9;
+      }
+      .verdict.shake {
+        animation: shake 0.5s;
+      }
+      @keyframes shake {
+        10%,
+        90% {
+          transform: translate(-2px, 1px);
+        }
+        20%,
+        80% {
+          transform: translate(4px, -2px);
+        }
+        30%,
+        50%,
+        70% {
+          transform: translate(-9px, 3px);
+        }
+        40%,
+        60% {
+          transform: translate(9px, -3px);
+        }
+      }
+      .spark {
+        position: absolute;
+        left: 50%;
+        top: 30%;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffe7a3, #c58e34);
+        animation: fly 1.3s ease-out forwards;
+        z-index: 3;
+      }
+      @keyframes fly {
+        from {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+        to {
+          transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+            scale(0.2);
+          opacity: 0;
+        }
+      }
+
+      /* reduced motion: soften only the big movements, keep fades and transitions */
+      @media (prefers-reduced-motion: reduce) {
+        #motes {
+          display: none;
+        }
+        .sbg {
+          animation: none;
+        }
+        .verdict.shake {
+          animation: none;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <h1>المحقق</h1>
-        <p class="sub">Al-Muhaqqiq · Question the suspects. Find the thief.</p>
+    <div id="motes"></div>
+
+    <section id="story" class="story-screen">
+      <video
+        class="sbg"
+        src="/static/intro.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+      ></video>
+      <div class="sshade"></div>
+      <div class="stop">
+        <button
+          class="icon-btn"
+          onclick="switchLang()"
+          data-i="otherLang"
+        ></button>
+        <button class="icon-btn" onclick="start()" data-i="skip"></button>
+      </div>
+      <button
+        class="sarrow prev off"
+        id="sPrev"
+        onclick="prevSlide()"
+        aria-label="Back"
+      >
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button class="sarrow next" onclick="nextSlide()" aria-label="Next">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <div class="sbody" id="sbody"></div>
+      <div class="sctl">
+        <div class="sdots" id="sdots"></div>
+        <button class="primary big" id="sNext" onclick="nextSlide()">
+          <span id="sLbl"></span
+          ><svg class="arr" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div id="accuse" class="overlay" hidden>
+      <div class="folder">
+        <div class="wax-seal" data-i="verdict"></div>
+        <p class="kicker" data-i="finalAccusation"></p>
+        <h2 class="accuse-title" data-i="whoStole"></h2>
+        <div class="choices">
+          <button data-name="fahad" onclick="guess('fahad')"></button>
+          <button data-name="sara" onclick="guess('sara')"></button>
+        </div>
+        <button
+          id="closeAccuse"
+          onclick="document.getElementById('accuse').hidden = true"
+          data-i="keep"
+        ></button>
+      </div>
+    </div>
+
+    <section id="verdict" class="verdict" hidden>
+      <video id="vBlur" class="vblur" muted playsinline></video>
+      <video id="vVid" class="vbg" muted playsinline></video>
+      <div class="vshade"></div>
+      <div class="vcontent" id="vContent">
+        <div class="vtop">
+          <div class="stamp" id="stamp">
+            <span id="stampMain"></span><small id="stampSub"></small>
+          </div>
+        </div>
+        <div class="vbottom">
+          <p class="vline" id="vLine"></p>
+          <div class="vbtns">
+            <button
+              class="primary big"
+              onclick="location.reload()"
+              data-i="again"
+            ></button>
+          </div>
+          <p class="vsoon" data-i="soonShort"></p>
+        </div>
+      </div>
+    </section>
+
+    <main class="pre" id="main">
+      <header style="--n: 0">
+        <div class="brand">
+          <h1>المحقق</h1>
+          <p class="sub" data-i="sub"></p>
+        </div>
+        <div class="header-tools">
+          <span class="wax-badge"
+            ><span class="wax-dot"></span><span data-i="open"></span
+          ></span>
+          <button
+            type="button"
+            class="icon-btn"
+            onclick="switchLang()"
+            data-i="otherLang"
+          ></button>
+        </div>
       </header>
 
-      <div class="bar">
-        <select id="suspect" aria-label="Choose a suspect">
-          <option value="fahad">Fahad</option>
-          <option value="sara">Sara</option>
-        </select>
-        <div class="dots" id="tries"></div>
+      <div class="layout">
+        <section class="box chat" style="--n: 1">
+          <div class="chat-head">
+            <span id="who"></span>
+            <div class="tries-wrap">
+              <span class="tries-label" data-i="tries"></span>
+              <div class="dots" id="tries"></div>
+            </div>
+          </div>
+          <div id="log"><p class="empty" id="empty" data-i="empty"></p></div>
+          <div class="row">
+            <input
+              id="q"
+              data-ip="placeholder"
+              autocomplete="off"
+              onkeydown="if (event.key === 'Enter') ask();"
+            />
+            <button id="mic" class="mic" onclick="listen()" aria-label="Mic">
+              <svg
+                viewBox="0 0 24 24"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"
+                />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+            </button>
+            <button
+              class="primary"
+              id="askBtn"
+              onclick="ask()"
+              data-i="ask"
+            ></button>
+          </div>
+        </section>
+
+        <section class="box suspects-box" style="--n: 2">
+          <h2><span data-i="suspects"></span><span>02</span></h2>
+
+          <button
+            class="suspect active"
+            data-id="fahad"
+            onclick="choose('fahad')"
+          >
+            <span class="avatar">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <rect width="80" height="80" fill="#e6d6b8" />
+                <g class="char-body">
+                  <path
+                    d="M14 82 C16 60 28 54 40 54 C52 54 64 60 66 82 Z"
+                    fill="#4a3728"
+                  />
+                  <path d="M33 54 L40 67 L47 54" fill="#c58e34" />
+                  <rect
+                    x="34"
+                    y="44"
+                    width="12"
+                    height="13"
+                    rx="4"
+                    fill="#c8926a"
+                  />
+                  <ellipse cx="40" cy="34" rx="13" ry="15" fill="#d5a179" />
+                  <path
+                    d="M27 31 C27 18 33 15 41 15 C49 15 53 20 53 31 C50 25 46 23 39 23 C33 23 29 26 27 31 Z"
+                    fill="#231d1a"
+                  />
+                  <path
+                    d="M29 39 C30 46 35 49 40 49 C45 49 50 46 51 39 C48 43 44 45 40 45 C36 45 32 43 29 39 Z"
+                    fill="#231d1a"
+                  />
+                  <g class="eye-lid">
+                    <circle cx="34.5" cy="32.5" r="1.9" fill="#1b1714" />
+                    <circle cx="45.5" cy="32.5" r="1.9" fill="#1b1714" />
+                  </g>
+                  <path
+                    d="M31 28.5 L37 29.5 M49 28.5 L43 29.5"
+                    stroke="#231d1a"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    class="mouth"
+                    cx="40"
+                    cy="42"
+                    rx="3.2"
+                    ry="1.3"
+                    fill="#6b3b29"
+                  />
+                </g>
+              </svg>
+            </span>
+            <span class="suspect-info"
+              ><b data-name="fahad"></b><small data-i="roleFahad"></small
+            ></span>
+          </button>
+
+          <button class="suspect" data-id="sara" onclick="choose('sara')">
+            <span class="avatar">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <rect width="80" height="80" fill="#dce5e0" />
+                <g class="char-body">
+                  <path
+                    d="M12 82 C15 58 26 52 40 52 C54 52 65 58 68 82 Z"
+                    fill="#2b4c42"
+                  />
+                  <path
+                    d="M23 48 C23 22 30 14 40 14 C50 14 57 22 57 48 L60 72 C52 60 47 56 40 56 C33 56 28 60 20 72 Z"
+                    fill="#8b3a3a"
+                  />
+                  <path
+                    d="M26 42 C26 26 32 20 40 20 C48 20 54 26 54 42 C52 50 47 54 40 54 C33 54 28 50 26 42 Z"
+                    fill="#9e4747"
+                  />
+                  <ellipse cx="40" cy="36" rx="11.5" ry="13.5" fill="#e4b99b" />
+                  <g class="eye-lid">
+                    <circle cx="34.8" cy="34" r="1.8" fill="#1b1714" />
+                    <circle cx="45.2" cy="34" r="1.8" fill="#1b1714" />
+                  </g>
+                  <path
+                    d="M32 30.5 Q34.5 29.3 37 30.7 M48 30.5 Q45.5 29.3 43 30.7"
+                    stroke="#3a2323"
+                    stroke-width="1.5"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    class="mouth"
+                    cx="40"
+                    cy="43"
+                    rx="3"
+                    ry="1.2"
+                    fill="#9e2a2b"
+                  />
+                </g>
+              </svg>
+            </span>
+            <span class="suspect-info"
+              ><b data-name="sara"></b><small data-i="roleSara"></small
+            ></span>
+          </button>
+
+          <button
+            class="accuse-btn"
+            onclick="openAccuse()"
+            data-i="accuse"
+          ></button>
+        </section>
+
+        <section class="box evidence-box" style="--n: 3">
+          <h2>
+            <span data-i="evidenceTitle"></span><span data-i="board"></span>
+          </h2>
+          <ul id="evidence"></ul>
+        </section>
       </div>
 
-      <div id="log">
-        <p class="empty" id="empty">
-          Choose a suspect and start asking.<br />اختر مشتبه وابدأ التحقيق
-        </p>
-      </div>
-
-      <div class="row">
-        <input
-          id="q"
-          placeholder="Ask / اسأل..."
-          autocomplete="off"
-          onkeydown="if (event.key === 'Enter') ask();"
-        />
-        <button id="mic" onclick="listen()" aria-label="Speak your question">
-          🎤
-        </button>
-        <button class="primary" id="askBtn" onclick="ask()">Ask</button>
-      </div>
-
-      <div id="guessBox" hidden>
-        <p>Who stole it? · من السارق؟</p>
-        <div class="choices">
-          <button onclick="guess('fahad')">Fahad</button>
-          <button onclick="guess('sara')">Sara</button>
+      <aside class="teaser">
+        <span class="ribbon" data-i="soon"></span>
+        <div>
+          <b data-i="teaserTitle"></b>
+          <p data-i="teaserText"></p>
         </div>
-        <div id="result"></div>
-      </div>
+      </aside>
     </main>
 
     <script>
+      /* ---------- text in both languages ---------- */
+      const T = {
+        en: {
+          slides: [
+            {
+              k: "CASE 001",
+              t: "An AI detective game. The suspects are alive: they lie, panic and sometimes confess.",
+            },
+            {
+              k: "11:10 PM · THE OLD SOUQ",
+              t: "Last night, someone opened the safe in a small shop and took the cash. The street camera was broken. Nobody saw the thief's face.",
+            },
+            {
+              k: "TWO SUSPECTS",
+              t: "Fahad works at the shop. Sara is a regular customer. One of them is lying to you. Both are AI characters who remember everything you say.",
+            },
+            {
+              k: "YOUR JOB",
+              t: "You have five questions. Ask by voice or keyboard. Mention real clues, like fingerprints, cameras or the shop log, and the evidence board fills up.",
+            },
+            {
+              k: "THE RULE",
+              t: "Decisive evidence breaks a liar. When you are sure, press Accuse. You get one chance. If you are wrong, the thief escapes.",
+            },
+          ],
+          pill: "DEMO OF THE IDEA · 3D GAME FOR STEAM · COMING SOON",
+          begin: "Begin",
+          next: "Next",
+          start: "Start the investigation",
+          skip: "Skip",
+          otherLang: "العربية",
+          sub: "Al-Muhaqqiq · Case 001",
+          open: "OPEN CASE",
+          tries: "Tries",
+          empty: "Ask anything. Real evidence appears on the board.",
+          placeholder: "Ask...",
+          ask: "Ask",
+          suspects: "SUSPECTS",
+          evidenceTitle: "EVIDENCE",
+          board: "BOARD",
+          roleFahad: "Shop worker",
+          roleSara: "Customer",
+          accuse: "Accuse",
+          none: "Nothing yet. Ask the right question.",
+          decisive: "DECISIVE",
+          verdict: "VERDICT",
+          finalAccusation: "FINAL ACCUSATION",
+          whoStole: "Who stole it?",
+          keep: "Keep investigating",
+          again: "Play again",
+          winMain: "CASE CLOSED",
+          winSub: "SOLVED",
+          loseMain: "ESCAPED",
+          loseSub: "CASE COLD",
+          winLine: "You caught {n}. Questions left: {q}.",
+          loseLine: "It was {n}. The cash is gone for good.",
+          soon: "COMING SOON",
+          teaserTitle: "The 3D version is planned for Steam",
+          teaserText:
+            "This web game is only a demo of the idea: a full 3D detective world you explore and question by voice.",
+          soonShort:
+            "3D version planned for Steam. This web game is a demo of the idea.",
+          questioning: "Questioning: ",
+          now: "Now questioning ",
+          you: "You",
+          lost: "Connection lost, ask again.",
+          names: { fahad: "Fahad", sara: "Sara" },
+        },
+        ar: {
+          slides: [
+            {
+              k: "القضية ٠٠١",
+              t: "لعبة تحقيق بالذكاء الاصطناعي. المشتبهون أحياء: يكذبون ويرتبكون وأحياناً يعترفون.",
+            },
+            {
+              k: "١١:١٠ مساءً · السوق القديم",
+              t: "البارحة فيه أحد فتح الخزنة في محل صغير وأخذ الفلوس. كاميرا الشارع كانت خربانة، وما أحد شاف وجه السارق.",
+            },
+            {
+              k: "مشتبهان اثنان",
+              t: "فهد يشتغل في المحل، وسارة زبونة دايمة. واحد منهم يكذب عليك. الاثنين شخصيات ذكاء اصطناعي تتذكر كل شي تقوله.",
+            },
+            {
+              k: "مهمتك",
+              t: "عندك خمسة أسئلة. اسأل بصوتك أو بالكتابة. اذكر أدلة حقيقية مثل البصمات والكاميرا وسجل المحل، وتتعبّى لوحة الأدلة.",
+            },
+            {
+              k: "القاعدة",
+              t: "الدليل الحاسم يكسر الكاذب. إذا تأكدت اضغط اتهم، وعندك فرصة وحدة بس. إذا غلطت المجرم يهرب.",
+            },
+          ],
+          pill: "ديمو للفكرة · لعبة ثلاثية الأبعاد على Steam · ترقبوا",
+          begin: "ابدأ",
+          next: "التالي",
+          start: "ابدأ التحقيق",
+          skip: "تخطي",
+          otherLang: "English",
+          sub: "القضية ٠٠١ · لعبة تحقيق",
+          open: "قضية مفتوحة",
+          tries: "المحاولات",
+          empty: "اسأل أي شيء، والأدلة الحقيقية تظهر في اللوحة.",
+          placeholder: "اسأل...",
+          ask: "اسأل",
+          suspects: "المشتبهون",
+          evidenceTitle: "الأدلة",
+          board: "اللوحة",
+          roleFahad: "عامل في المحل",
+          roleSara: "زبونة",
+          accuse: "اتهم",
+          none: "لا شيء بعد. اسأل السؤال الصحيح.",
+          decisive: "حاسم",
+          verdict: "الحكم",
+          finalAccusation: "الاتهام النهائي",
+          whoStole: "من السارق؟",
+          keep: "كمّل التحقيق",
+          again: "العب مرة ثانية",
+          winMain: "القضية مغلقة",
+          winSub: "تم الحل",
+          loseMain: "هرب المجرم",
+          loseSub: "قضية باردة",
+          winLine: "قبضت على {n}. الأسئلة المتبقية: {q}.",
+          loseLine: "كان {n}. والفلوس راحت للأبد.",
+          soon: "ترقبوا",
+          teaserTitle: "النسخة ثلاثية الأبعاد مخططة على Steam",
+          teaserText:
+            "هذي اللعبة مجرد ديمو للفكرة: عالم تحقيق ثلاثي الأبعاد تتجول فيه وتستجوب المشتبهين بصوتك.",
+          soonShort:
+            "النسخة ثلاثية الأبعاد مخططة على Steam. هذي اللعبة ديمو للفكرة.",
+          questioning: "التحقيق مع: ",
+          now: "الآن تحقق مع ",
+          you: "أنت",
+          lost: "انقطع الاتصال، اسأل مرة ثانية.",
+          names: { fahad: "فهد", sara: "سارة" },
+        },
+      };
+
+      let lang = (navigator.language || "").startsWith("ar") ? "ar" : "en";
+      try {
+        lang = localStorage.getItem("lang") || lang;
+      } catch (_) {}
+      const t = (k) => T[lang][k];
+      const nm = (id) => T[lang].names[id];
+
+      /* ---------- state ---------- */
       const MAX_TRIES = 5;
-      const lastIds = { fahad: "", sara: "" };
       const voices = { fahad: "حامد", sara: "زارية" };
-      let tries = MAX_TRIES;
-      let currentAudio = null;
-      let arVoices = [];
+      const lastIds = { fahad: "", sara: "" };
+      const seen = new Set();
+      const evidenceList = [];
+      let suspect = "fahad",
+        tries = MAX_TRIES,
+        busy = false,
+        listening = false;
+      let currentAudio = null,
+        arVoices = [],
+        enVoices = [],
+        slide = 0;
 
       const log = document.getElementById("log");
       const triesBox = document.getElementById("tries");
       const mic = document.getElementById("mic");
+      const story = document.getElementById("story");
 
+      /* ---------- dust motes ---------- */
+      (function () {
+        const box = document.getElementById("motes");
+        for (let i = 0; i < 26; i++) {
+          const m = document.createElement("i");
+          const s = 3 + Math.random() * 6;
+          m.style.cssText =
+            "left:" +
+            Math.random() * 100 +
+            "%;width:" +
+            s +
+            "px;height:" +
+            s +
+            "px;" +
+            "animation-duration:" +
+            (14 + Math.random() * 18) +
+            "s;animation-delay:-" +
+            Math.random() * 30 +
+            "s;" +
+            "--sx:" +
+            (Math.random() * 120 - 60) +
+            "px";
+          box.append(m);
+        }
+      })();
+
+      /* ---------- sound effects (files in app/static/sfx/, beep fallback) ---------- */
+      const SFX_FILES = {
+        start: "start.mp3",
+        pin: "pin.mp3",
+        decisive: "decisive.mp3",
+        stamp: "stamp.mp3",
+        ask: "ask.mp3",
+        win: "win.mp3",
+        lose: "lose.mp3",
+      };
+      const missing = new Set();
+      const ambient = new Audio("/static/sfx/ambient.mp3");
+      ambient.loop = true;
+      ambient.volume = 0.03;
+      let audioCtx = null;
+
+      function synth(type) {
+        try {
+          audioCtx =
+            audioCtx ||
+            new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          const p = {
+            stamp: ["triangle", 140, 48, 0.16, 0.18],
+            start: ["triangle", 220, 110, 0.14, 0.12],
+            pin: ["sine", 620, 980, 0.09, 0.08],
+            ask: ["sine", 400, 500, 0.06, 0.05],
+            decisive: ["triangle", 520, 1040, 0.4, 0.12],
+            win: ["triangle", 440, 880, 0.4, 0.12],
+            lose: ["sawtooth", 300, 90, 0.5, 0.06],
+          }[type];
+          if (!p) return;
+          osc.type = p[0];
+          osc.frequency.setValueAtTime(p[1], now);
+          osc.frequency.exponentialRampToValueAtTime(p[2], now + p[3]);
+          gain.gain.setValueAtTime(p[4], now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + p[3] + 0.02);
+          osc.start(now);
+          osc.stop(now + p[3] + 0.03);
+        } catch (_) {}
+      }
+      function playSfx(type) {
+        if (missing.has(type)) return synth(type);
+        const a = new Audio("/static/sfx/" + SFX_FILES[type]);
+        a.volume = 0.7;
+        a.onerror = () => {
+          missing.add(type);
+          synth(type);
+        };
+        a.play().catch(() => {});
+      }
+
+      /* ---------- language ---------- */
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document
+          .querySelectorAll("[data-i]")
+          .forEach((el) => (el.textContent = t(el.dataset.i)));
+        document
+          .querySelectorAll("[data-ip]")
+          .forEach((el) => (el.placeholder = t(el.dataset.ip)));
+        document
+          .querySelectorAll("[data-name]")
+          .forEach((el) => (el.textContent = nm(el.dataset.name)));
+        document.getElementById("who").textContent =
+          t("questioning") + nm(suspect);
+        renderEvidence();
+        if (!story.hidden) renderSlide();
+      }
+      function switchLang() {
+        const run = () => {
+          lang = lang === "ar" ? "en" : "ar";
+          try {
+            localStorage.setItem("lang", lang);
+          } catch (_) {}
+          applyLang();
+          loadVoices();
+        };
+        if (document.startViewTransition) {
+          document.startViewTransition(run);
+        } else {
+          const b = document.body;
+          b.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 200,
+            fill: "forwards",
+          }).onfinish = () => {
+            run();
+            b.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 350,
+              fill: "forwards",
+            });
+          };
+        }
+      }
+
+      /* ---------- story splash ---------- */
+      function words(text, base) {
+        const f = document.createDocumentFragment();
+        text.split(" ").forEach((w, i) => {
+          const s = document.createElement("span");
+          s.className = "w";
+          s.style.setProperty("--d", base + i * 70 + "ms");
+          s.textContent = w;
+          f.append(s);
+        });
+        return f;
+      }
+      function renderSlide() {
+        const s = T[lang].slides[slide];
+        const body = document.getElementById("sbody");
+        body.replaceChildren();
+        const k = document.createElement("p");
+        k.className = "skicker";
+        k.textContent = s.k;
+        body.append(k);
+        if (slide === 0) {
+          const h = document.createElement("h1");
+          h.className = "stitle";
+          h.textContent = "المحقق";
+          body.append(h);
+        }
+        const p = document.createElement("p");
+        p.className = "stext" + (slide === 0 ? " tag" : "");
+        p.append(words(s.t, slide === 0 ? 700 : 200));
+        body.append(p);
+        if (slide === 0) {
+          const pill = document.createElement("span");
+          pill.className = "pill";
+          pill.textContent = t("pill");
+          body.append(pill);
+        }
+        const last = slide === T[lang].slides.length - 1;
+        document.getElementById("sLbl").textContent =
+          slide === 0 ? t("begin") : last ? t("start") : t("next");
+        document.getElementById("sPrev").classList.toggle("off", slide === 0);
+        const dots = document.getElementById("sdots");
+        dots.replaceChildren();
+        T[lang].slides.forEach((_, i) => {
+          const d = document.createElement("i");
+          if (i === slide) d.className = "on";
+          dots.append(d);
+        });
+      }
+      function nextSlide() {
+        if (slide === 0) ambient.play().catch(() => {});
+        playSfx("pin");
+        if (slide >= T[lang].slides.length - 1) return start();
+        slide++;
+        renderSlide();
+      }
+      function prevSlide() {
+        if (slide === 0) return;
+        playSfx("pin");
+        slide--;
+        renderSlide();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (
+          story.hidden ||
+          story.classList.contains("leaving") ||
+          e.target !== document.body
+        )
+          return;
+        const fwd = lang === "ar" ? "ArrowLeft" : "ArrowRight";
+        const back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
+        if (e.key === fwd || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === back) {
+          e.preventDefault();
+          prevSlide();
+        }
+      });
+
+      function start() {
+        playSfx("start");
+        ambient.play().catch(() => {});
+        story.classList.add("leaving");
+        document.getElementById("main").classList.remove("pre");
+        setTimeout(() => {
+          story.hidden = true;
+          document.getElementById("q").focus();
+        }, 800);
+      }
+
+      /* ---------- game UI ---------- */
       function renderTries() {
         triesBox.replaceChildren();
         for (let i = 0; i < MAX_TRIES; i++) {
@@ -284,53 +2173,94 @@
           triesBox.append(d);
         }
       }
-      renderTries();
-
-      function addLine(who, text, cls) {
+      function choose(id) {
+        if (id === suspect) return;
+        suspect = id;
+        document
+          .querySelectorAll(".suspect")
+          .forEach((b) => b.classList.toggle("active", b.dataset.id === id));
+        document.getElementById("who").textContent = t("questioning") + nm(id);
+        if (!document.getElementById("empty")) {
+          const d = document.createElement("p");
+          d.className = "divider";
+          d.textContent = "— " + t("now") + nm(id) + " —";
+          log.append(d);
+          log.scrollTop = log.scrollHeight;
+        }
+      }
+      function eqEl(mini) {
+        const e = document.createElement("span");
+        e.className = "eq" + (mini ? " mini" : "");
+        for (let i = 0; i < 5; i++) e.append(document.createElement("i"));
+        return e;
+      }
+      function addLine(who, cls) {
         const empty = document.getElementById("empty");
         if (empty) empty.remove();
         const p = document.createElement("p");
         p.className = "msg " + cls;
-        p.dir = "auto";
         const b = document.createElement("b");
         b.textContent = who;
+        if (cls === "them") b.append(eqEl(true));
         const span = document.createElement("span");
-        span.textContent = text;
+        span.className = "txt";
+        span.dir = "auto";
         p.append(b, span);
         log.append(p);
         log.scrollTop = log.scrollHeight;
-        return span;
+        return { bubble: p, span };
       }
 
-      function typeInto(span) {
-        let queue = "";
-        let running = false;
-        return (text) => {
-          queue += text;
-          if (running) return;
-          running = true;
-          const timer = setInterval(() => {
-            if (!queue) {
-              clearInterval(timer);
-              running = false;
-              return;
-            }
-            span.textContent += queue[0];
-            queue = queue.slice(1);
-            log.scrollTop = log.scrollHeight;
-          }, 25);
-        };
+      /* evidence board */
+      function makeLi(it, animate) {
+        const li = document.createElement("li");
+        li.textContent = lang === "ar" ? it.ar : it.text;
+        if (it.conclusive) {
+          li.className = "decisive";
+          li.dataset.label = t("decisive");
+        }
+        if (!animate) li.classList.add("static");
+        return li;
+      }
+      function renderEvidence() {
+        const box = document.getElementById("evidence");
+        box.replaceChildren();
+        if (!evidenceList.length) {
+          const li = document.createElement("li");
+          li.className = "none static";
+          li.textContent = t("none");
+          box.append(li);
+          return;
+        }
+        evidenceList.forEach((it) => box.append(makeLi(it, false)));
+      }
+      function addEvidence(items) {
+        const box = document.getElementById("evidence");
+        for (const it of items) {
+          if (seen.has(it.text)) continue;
+          seen.add(it.text);
+          evidenceList.push(it);
+          const none = box.querySelector(".none");
+          if (none) none.remove();
+          box.append(makeLi(it, true));
+          playSfx(it.conclusive ? "decisive" : "pin");
+        }
       }
 
+      /* ---------- voice in ---------- */
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) mic.hidden = true;
-
       function listen() {
-        if (!SR) return;
+        if (!SR || busy || listening) return;
+        stopSpeech();
+        listening = true;
         const rec = new SR();
-        rec.lang = "ar-SA";
+        rec.lang = lang === "ar" ? "ar-SA" : "en-US";
         rec.onstart = () => mic.classList.add("listening");
-        rec.onend = () => mic.classList.remove("listening");
+        rec.onend = rec.onerror = () => {
+          listening = false;
+          mic.classList.remove("listening");
+        };
         rec.onresult = (e) => {
           document.getElementById("q").value = e.results[0][0].transcript;
           ask();
@@ -338,115 +2268,254 @@
         rec.start();
       }
 
+      /* ---------- voice out, synced with the text ---------- */
+      function setSpeaking(id, on) {
+        document
+          .querySelectorAll(".suspect")
+          .forEach((b) => b.classList.remove("speaking"));
+        if (on)
+          document
+            .querySelector('.suspect[data-id="' + id + '"]')
+            .classList.add("speaking");
+      }
+      function stopSpeech() {
+        speechSynthesis.cancel();
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio = null;
+        }
+        setSpeaking(null, false);
+        document
+          .querySelectorAll(".msg.talking")
+          .forEach((m) => m.classList.remove("talking"));
+      }
       function loadVoices() {
-        arVoices = speechSynthesis
-          .getVoices()
-          .filter((v) => v.lang.replace("_", "-") === "ar-SA");
+        const all = speechSynthesis.getVoices();
+        arVoices = all.filter((v) => v.lang.replace("_", "-") === "ar-SA");
+        enVoices = all.filter((v) => v.lang.startsWith("en"));
       }
       loadVoices();
       speechSynthesis.onvoiceschanged = loadVoices;
 
-      function speakBrowser(text, suspect) {
-        speechSynthesis.cancel();
+      const estimateMs = (text) => text.length * (lang === "ar" ? 75 : 66);
+
+      function revealText(span, text, ms) {
+        span.textContent = "";
+        const t0 = performance.now();
+        (function step(now) {
+          const p = Math.min(1, (now - t0) / ms);
+          span.textContent = text.slice(0, Math.ceil(p * text.length));
+          log.scrollTop = log.scrollHeight;
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+
+      function speakBrowser(text, id, begin, done) {
         const u = new SpeechSynthesisUtterance(text);
         const v =
-          arVoices.find((x) => x.name.includes(voices[suspect])) ||
-          arVoices.find((x) => x.name.includes("Natural"));
+          lang === "ar"
+            ? arVoices.find((x) => x.name.includes(voices[id])) ||
+              arVoices.find((x) => x.name.includes("Natural")) ||
+              arVoices[0]
+            : enVoices.find((x) => x.name.includes("Natural")) || enVoices[0];
         if (v) {
           u.voice = v;
           u.lang = v.lang;
         } else {
-          u.lang = /[\u0600-\u06FF]/.test(text) ? "ar-SA" : "en-US";
+          u.lang = lang === "ar" ? "ar-SA" : "en-US";
         }
+        u.onstart = () => {
+          setSpeaking(id, true);
+          begin(estimateMs(text));
+        };
+        u.onend = u.onerror = () => {
+          setSpeaking(null, false);
+          done();
+        };
         speechSynthesis.speak(u);
+        setTimeout(() => begin(estimateMs(text)), 1500);
       }
 
-      async function speak(text, suspect) {
-        speechSynthesis.cancel();
-        if (currentAudio) currentAudio.pause();
+      async function playReply(text, id, line) {
+        stopSpeech();
+        let started = false;
+        const begin = (ms) => {
+          if (started) return;
+          started = true;
+          line.bubble.classList.add("talking");
+          revealText(line.span, text, ms * 0.9);
+        };
+        const done = () => line.bubble.classList.remove("talking");
+        setTimeout(() => begin(estimateMs(text)), 8000);
         try {
           const r = await fetch(
-            "/speak?suspect=" + suspect + "&text=" + encodeURIComponent(text),
+            "/speak?suspect=" + id + "&text=" + encodeURIComponent(text),
           );
           if (!r.ok) throw new Error("voice failed");
           const blob = await r.blob();
-          currentAudio = new Audio(URL.createObjectURL(blob));
-          await currentAudio.play();
+          const a = new Audio(URL.createObjectURL(blob));
+          currentAudio = a;
+          await new Promise((res) => {
+            a.onloadedmetadata = res;
+            a.onerror = res;
+            setTimeout(res, 1500);
+          });
+          a.onplay = () => {
+            setSpeaking(id, true);
+            begin((a.duration || estimateMs(text) / 1000) * 1000);
+          };
+          a.onended = () => {
+            setSpeaking(null, false);
+            done();
+          };
+          await a.play();
         } catch (err) {
-          speakBrowser(text, suspect);
+          speakBrowser(text, id, begin, done);
         }
       }
 
-      function endGame() {
+      /* ---------- ending ---------- */
+      function lockInput() {
         document.getElementById("q").disabled = true;
         document.getElementById("askBtn").disabled = true;
         mic.disabled = true;
-        document.getElementById("guessBox").hidden = false;
       }
-
+      function openAccuse() {
+        playSfx("stamp");
+        document.getElementById("accuse").hidden = false;
+      }
+      function endGame() {
+        lockInput();
+        document.getElementById("closeAccuse").hidden = true;
+        openAccuse();
+      }
       async function guess(name) {
         const r = await fetch("/guess?name=" + name);
         const data = await r.json();
-        const result = document.getElementById("result");
-        result.textContent = data.correct
-          ? "Case solved! 🎉"
-          : "Wrong, the thief escaped.";
-        result.className = data.correct ? "win" : "lose";
+        document
+          .querySelectorAll("#accuse .choices button")
+          .forEach((b) => (b.disabled = true));
+        lockInput();
+        stopSpeech();
+        const acc = document.getElementById("accuse");
+        acc.classList.add("leaving");
+        setTimeout(() => {
+          acc.hidden = true;
+          acc.classList.remove("leaving");
+          showVerdict(data);
+        }, 450);
+      }
+      function showVerdict(d) {
+        const win = d.correct;
+        const el = document.getElementById("verdict");
+        const vids = [
+          document.getElementById("vVid"),
+          document.getElementById("vBlur"),
+        ];
+        el.className = "verdict " + (win ? "win" : "lose");
+        document.getElementById("stampMain").textContent = t(
+          win ? "winMain" : "loseMain",
+        );
+        document.getElementById("stampSub").textContent = t(
+          win ? "winSub" : "loseSub",
+        );
+        document.getElementById("vLine").textContent = t(
+          win ? "winLine" : "loseLine",
+        )
+          .replace("{n}", nm(d.thief || suspect))
+          .replace(
+            "{q}",
+            lang === "ar" ? tries.toLocaleString("ar-SA") : tries,
+          );
+        vids.forEach((v) => {
+          v.src = win ? "/static/win.mp4" : "/static/lose.mp4";
+          v.loop = win;
+          v.play().catch(() => {});
+        });
+        el.hidden = false;
+        requestAnimationFrame(() => el.classList.add("on"));
+        setTimeout(() => {
+          document.getElementById("stamp").classList.add("slam");
+          el.classList.add("shake");
+          playSfx(win ? "win" : "stamp");
+          if (win) burst(el);
+          setTimeout(() => el.classList.remove("shake"), 520);
+        }, 1300);
+        if (!win) setTimeout(() => playSfx("lose"), 2300);
+        setTimeout(
+          () => document.getElementById("vContent").classList.add("show"),
+          2600,
+        );
+      }
+      function burst(host) {
+        for (let i = 0; i < 30; i++) {
+          const s = document.createElement("i");
+          s.className = "spark";
+          const a = Math.random() * Math.PI * 2,
+            d = 140 + Math.random() * 260;
+          s.style.setProperty("--dx", Math.cos(a) * d + "px");
+          s.style.setProperty("--dy", Math.sin(a) * d + "px");
+          host.append(s);
+          setTimeout(() => s.remove(), 1400);
+        }
       }
 
+      /* ---------- asking ---------- */
       function ask() {
         const input = document.getElementById("q");
         const question = input.value.trim();
-        if (!question || tries <= 0) return;
+        if (!question || tries <= 0 || busy) return;
         input.value = "";
+        busy = true;
+        playSfx("ask");
 
-        const select = document.getElementById("suspect");
-        const suspect = select.value;
-        const name = select.options[select.selectedIndex].text;
-
-        speechSynthesis.cancel();
-        if (currentAudio) currentAudio.pause();
-        addLine("You", question, "you");
-        const reply = addLine(name, "", "them");
-        reply.textContent = "...";
-        const write = typeInto(reply);
-        let failed = false;
-        let full = "";
+        const id = suspect;
+        stopSpeech();
+        addLine(t("you"), "you").span.textContent = question;
+        const line = addLine(nm(id), "them");
+        line.span.append(eqEl(false));
+        let failed = false,
+          full = "";
 
         const url =
           "/ask?question=" +
           encodeURIComponent(question) +
           "&suspect=" +
-          suspect +
+          id +
           "&last_id=" +
-          encodeURIComponent(lastIds[suspect]);
+          encodeURIComponent(lastIds[id]) +
+          "&lang=" +
+          lang;
 
         const es = new EventSource(url);
-        es.addEventListener(
-          "id",
-          (e) => (lastIds[suspect] = JSON.parse(e.data)),
-        );
+        es.addEventListener("id", (e) => (lastIds[id] = JSON.parse(e.data)));
+        es.addEventListener("facts", (e) => addEvidence(JSON.parse(e.data)));
         es.addEventListener("token", (e) => {
-          const piece = JSON.parse(e.data);
-          if (!full) reply.textContent = "";
-          full += piece;
-          write(piece);
+          full += JSON.parse(e.data);
         });
         es.addEventListener("problem", (e) => {
           failed = true;
-          reply.textContent = JSON.parse(e.data);
+          line.span.textContent = JSON.parse(e.data);
         });
         es.addEventListener("done", () => {
           es.close();
+          busy = false;
           if (!failed) {
-            speak(full, suspect);
+            playReply(full, id, line);
             tries--;
           }
           renderTries();
-          if (tries <= 0) endGame();
+          if (tries <= 0) setTimeout(endGame, 3000 + estimateMs(full));
         });
-        es.onerror = () => es.close();
+        es.onerror = () => {
+          es.close();
+          busy = false;
+          if (!full && !failed) line.span.textContent = t("lost");
+        };
       }
+
+      renderTries();
+      applyLang();
     </script>
   </body>
 </html>

@@ -7,8 +7,9 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
-from app.retrieval import client, find_all
+from app.retrieval import AR, PROOF, client, find_all, find_facts_words
 from app.suspects import make_rules, suspects, thief
 from app.tts import speech
 
@@ -21,6 +22,7 @@ hits = defaultdict(list)
 today = {"date": date.today(), "count": 0}
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 
 
 def allowed(request):
@@ -51,9 +53,16 @@ def home():
 
 
 @app.get("/ask")
-def ask(request: Request, question: str, suspect: str = "fahad", last_id: str = ""):
+def ask(
+    request: Request,
+    question: str,
+    suspect: str = "fahad",
+    last_id: str = "",
+    lang: str = "en",
+):
     if suspect not in suspects:
         raise HTTPException(status_code=404, detail="Unknown suspect")
+
     if not allowed(request):
 
         def blocked():
@@ -64,10 +73,36 @@ def ask(request: Request, question: str, suspect: str = "fahad", last_id: str = 
 
     question = question[:300]
     s = suspects[suspect]
-    facts = "\n".join(find_all(question))
-    prompt = f"TRUE facts of the case:\n{facts}\n\nDetective: {question}"
+    cited_words = set(find_facts_words(question))
+    all_found = find_all(question)
+    found = [
+        {"text": f, "ar": AR.get(f, f), "conclusive": PROOF.get(f, False)}
+        for f in all_found
+    ]
+    cited = (
+        "\n".join(
+            ("[CONCLUSIVE] " if PROOF.get(f) else "") + f
+            for f in all_found
+            if f in cited_words
+        )
+        or "(none)"
+    )
+    background = "\n".join(f for f in all_found if f not in cited_words) or "(none)"
+    language = (
+        "Arabic, Saudi dialect"
+        if lang == "ar"
+        else "English only. Do not use any Arabic."
+    )
+    prompt = (
+        f"Reply language: {language}\n\n"
+        f"Evidence the detective pointed to just now (react to it):\n{cited}\n\n"
+        f"Other true facts (background only; you do not know the police found them. "
+        f"Never mention them unless the detective asks about them directly):\n{background}\n\n"
+        f"Detective: {question}"
+    )
 
     def stream():
+        yield sse("facts", found)
         try:
             events = client.interactions.create(
                 model=MODEL,
@@ -105,4 +140,4 @@ def speak(text: str, suspect: str = "fahad"):
 
 @app.get("/guess")
 def guess(name: str):
-    return {"correct": name.lower() == thief}
+    return {"correct": name.lower() == thief, "thief": thief}
