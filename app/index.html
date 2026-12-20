@@ -82,13 +82,35 @@
           #261810;
         background-attachment: fixed;
       }
+      /* ---------- cursor: simple gold arrow, red on clickable ---------- */
+      html,
+      body {
+        cursor:
+          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M4 3l16 7.5-6.6 2.2L10.8 19.5z' fill='%23f0c36e' stroke='%231b1714' stroke-width='1.6' stroke-linejoin='round'/></svg>")
+            4 3,
+          auto;
+      }
+      button:not(:disabled),
+      .suspect,
+      .sarrow,
+      [onclick] {
+        cursor:
+          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M4 3l16 7.5-6.6 2.2L10.8 19.5z' fill='%23ff6b6e' stroke='%231b1714' stroke-width='1.6' stroke-linejoin='round'/></svg>")
+            4 3,
+          pointer;
+      }
+      input {
+        cursor: text;
+      }
+      button:disabled {
+        cursor: not-allowed;
+      }
       .lamp {
         position: fixed;
         inset: 0 0 auto 0;
         height: 100vh;
         z-index: 5;
         pointer-events: none;
-        mix-blend-mode: screen;
         background: radial-gradient(
           ellipse 46% 70% at 50% -6%,
           rgba(255, 196, 112, 0.2),
@@ -137,8 +159,7 @@
         z-index: 5;
         pointer-events: none;
         background: var(--grain);
-        opacity: 0.07;
-        mix-blend-mode: overlay;
+        opacity: 0.045;
       }
       #motes {
         position: fixed;
@@ -248,6 +269,7 @@
         font-family: var(--calligraphy);
         font-size: 36px;
         line-height: 1.6;
+        padding: 0 0.2em;
         background: linear-gradient(100deg, #c58e34, #fbe3a7 50%, #c58e34);
         -webkit-background-clip: text;
         background-clip: text;
@@ -954,6 +976,7 @@
           0 20px 34px rgba(0, 0, 0, 0.6);
         z-index: 2;
       }
+
       .avatar {
         display: block;
         width: 100%;
