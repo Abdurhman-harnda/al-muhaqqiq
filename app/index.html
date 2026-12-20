@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -19,6 +19,7 @@
         --ink-soft: #5c5348;
         --brass: #9a6b26;
         --brass-bright: #c58e34;
+        --gold: #f0c36e;
         --wax: #9e2a2b;
         --wax-soft: #c93b3c;
         --line: #d4c5a9;
@@ -30,10 +31,15 @@
         --mono: "IBM Plex Mono", monospace;
         --arabic: "Noto Naskh Arabic", Georgia, serif;
         --calligraphy: "Aref Ruqaa", Georgia, serif;
+        --display:
+          "Bricolage Grotesque", "Noto Kufi Arabic", system-ui, sans-serif;
+        --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
         --dir: 1;
       }
       html[dir="rtl"] {
         --dir: -1;
+        --display:
+          "Noto Kufi Arabic", "Bricolage Grotesque", system-ui, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -41,50 +47,145 @@
       [hidden] {
         display: none !important;
       }
+
+      /* ================= THE ROOM ================= */
       body {
         margin: 0;
         min-height: 100vh;
-        color: var(--ink);
+        color: #f1e3c8;
         font-family: var(--arabic);
         font-size: 16px;
         line-height: 1.65;
         overflow-x: hidden;
         background:
           radial-gradient(
-            circle at 12% 8%,
-            rgba(197, 142, 52, 0.14),
-            transparent 42%
+            ellipse 80% 60% at 50% 0%,
+            rgba(255, 190, 100, 0.17),
+            transparent 65%
           ),
-          radial-gradient(
-            circle at 88% 92%,
-            rgba(158, 42, 43, 0.08),
-            transparent 45%
+          linear-gradient(
+              90deg,
+              transparent calc(100% - 2px),
+              rgba(0, 0, 0, 0.38) 0
+            )
+            0 0 / 280px 100%,
+          repeating-linear-gradient(
+            91deg,
+            rgba(255, 214, 160, 0.03) 0 1px,
+            transparent 1px 6px
           ),
           repeating-linear-gradient(
-            0deg,
-            rgba(27, 23, 20, 0.018) 0,
-            rgba(27, 23, 20, 0.018) 1px,
-            transparent 1px,
-            transparent 28px
+            88deg,
+            rgba(0, 0, 0, 0.08) 0 2px,
+            transparent 2px 11px
           ),
-          var(--paper);
+          #261810;
+        background-attachment: fixed;
       }
+      .lamp {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 100vh;
+        z-index: 5;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        background: radial-gradient(
+          ellipse 46% 70% at 50% -6%,
+          rgba(255, 196, 112, 0.2),
+          transparent 72%
+        );
+        animation: flicker 7s infinite;
+      }
+      @keyframes flicker {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        8% {
+          opacity: 0.86;
+        }
+        10% {
+          opacity: 1;
+        }
+        46% {
+          opacity: 0.94;
+        }
+        48% {
+          opacity: 1;
+        }
+        73% {
+          opacity: 0.9;
+        }
+        75% {
+          opacity: 1;
+        }
+      }
+      .vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 50% 38%,
+          transparent 42%,
+          rgba(0, 0, 0, 0.72) 100%
+        );
+      }
+      .grain {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background: var(--grain);
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+      }
+      #motes {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #motes i {
+        position: absolute;
+        bottom: -12px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 205, 130, 0.6),
+          transparent 70%
+        );
+        animation: mote linear infinite;
+      }
+      @keyframes mote {
+        from {
+          transform: translate(0, 0);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        to {
+          transform: translate(var(--sx), -105vh);
+          opacity: 0;
+        }
+      }
+
       main {
         position: relative;
         z-index: 1;
-        max-width: 1120px;
+        max-width: 1160px;
         margin: 0 auto;
-        padding: 18px 18px 40px;
+        padding: 16px 18px 44px;
       }
       main header,
-      .layout > .box,
-      .teaser {
+      .layout > * {
         animation: riseIn 0.7s cubic-bezier(0.2, 1, 0.3, 1) both;
         animation-delay: calc(var(--n, 0) * 110ms);
       }
       main.pre header,
-      main.pre .layout > .box,
-      main.pre .teaser {
+      main.pre .layout > * {
         animation: none;
         opacity: 0;
       }
@@ -99,7 +200,6 @@
         }
       }
 
-      /* language switch transition */
       ::view-transition-old(root) {
         animation: 0.35s ease both vtOut;
       }
@@ -121,60 +221,22 @@
         }
       }
 
-      #motes {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      #motes i {
-        position: absolute;
-        bottom: -12px;
-        border-radius: 50%;
-        background: radial-gradient(
-          circle,
-          rgba(197, 142, 52, 0.55),
-          transparent 70%
-        );
-        animation: mote linear infinite;
-      }
-      @keyframes mote {
-        from {
-          transform: translate(0, 0);
-          opacity: 0;
-        }
-        15% {
-          opacity: 1;
-        }
-        to {
-          transform: translate(var(--sx), -105vh);
-          opacity: 0;
-        }
-      }
-
+      /* header = the recorder bar */
       header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 12px 20px;
-        margin-bottom: 18px;
-        position: relative;
-        background: var(--paper-card);
-        border: 1.5px solid var(--line-dark);
-        border-radius: 4px;
+        flex-wrap: wrap;
+        padding: 10px 20px;
+        margin-bottom: 20px;
+        background: rgba(20, 13, 9, 0.7);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 214, 150, 0.18);
+        border-radius: 16px;
         box-shadow:
-          0 2px 0 var(--line-dark),
-          0 10px 24px rgba(27, 23, 20, 0.07);
-      }
-      header::before {
-        content: "";
-        position: absolute;
-        inset: 4px;
-        border: 1px dashed var(--line);
-        pointer-events: none;
-        border-radius: 2px;
+          0 14px 34px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 230, 190, 0.08);
       }
       .brand {
         display: flex;
@@ -186,13 +248,16 @@
         font-family: var(--calligraphy);
         font-size: 36px;
         line-height: 1.6;
-        color: var(--wax);
+        background: linear-gradient(100deg, #c58e34, #fbe3a7 50%, #c58e34);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
       .brand .sub {
         margin: 0;
         font-family: var(--mono);
         font-size: 12px;
-        color: var(--ink-soft);
+        color: #b9a684;
         letter-spacing: 0.6px;
       }
       html[dir="rtl"] .brand .sub {
@@ -200,64 +265,69 @@
         letter-spacing: 0;
         font-size: 14px;
       }
+      .room-tag {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 214, 150, 0.14);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        letter-spacing: 1.4px;
+        color: #e5d5b6;
+      }
+      html[dir="rtl"] .room-tag {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 14px;
+      }
+      .rec {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #ff6b6e;
+        font-weight: 700;
+      }
+      .rec i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #ff3b40;
+        box-shadow: 0 0 10px #ff3b40;
+        animation: recBlink 1.3s steps(2, jump-none) infinite;
+      }
+      @keyframes recBlink {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.15;
+        }
+      }
+      .clock {
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+        color: #fbe3a7;
+      }
       .header-tools {
         display: flex;
         align-items: center;
         gap: 10px;
-        position: relative;
-        z-index: 1;
         flex-wrap: wrap;
-      }
-      .wax-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(158, 42, 43, 0.1);
-        border: 1px solid rgba(158, 42, 43, 0.35);
-        color: var(--wax);
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.8px;
-      }
-      html[dir="rtl"] .wax-badge {
-        font-family: var(--arabic);
-        letter-spacing: 0;
-        font-size: 13px;
-      }
-      .wax-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--wax);
-        animation: sealPulse 2.2s ease-in-out infinite;
-      }
-      @keyframes sealPulse {
-        0%,
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.35);
-          opacity: 0.55;
-        }
       }
 
       h2 {
-        margin: 0 0 12px;
+        margin: 0 0 14px;
         font-family: var(--mono);
         font-size: 11.5px;
-        color: var(--ink-soft);
+        color: #d9c7a3;
         font-weight: 700;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.6px;
         text-transform: uppercase;
         display: flex;
         justify-content: space-between;
-        border-bottom: 1px solid var(--line);
-        padding-bottom: 6px;
       }
       html[dir="rtl"] h2 {
         letter-spacing: 0;
@@ -276,7 +346,7 @@
         overflow: hidden;
         background: var(--paper-card);
         border: 1.5px solid var(--line-dark);
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 9px 15px;
         transition:
           transform 0.14s cubic-bezier(0.2, 1, 0.3, 1),
@@ -337,27 +407,90 @@
       button.big {
         padding: 13px 30px;
         font-size: 17px;
-        border-radius: 8px;
+        border-radius: 10px;
       }
       button.icon-btn {
-        padding: 7px 11px;
+        padding: 7px 12px;
         font-family: var(--mono);
         font-size: 11.5px;
+      }
+      header .icon-btn {
+        background: rgba(255, 230, 190, 0.08);
+        color: #f1e3c8;
+        border-color: rgba(255, 214, 150, 0.25);
+        border-radius: 999px;
+      }
+      header .icon-btn:hover:not(:disabled) {
+        background: rgba(255, 230, 190, 0.16);
+        box-shadow: none;
       }
       :focus-visible {
         outline: 2px solid var(--brass-bright);
         outline-offset: 2px;
       }
 
+      .voice-badge {
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        border: 1px solid;
+      }
+      .voice-badge.ai {
+        color: #7fe3b8;
+        background: rgba(60, 190, 140, 0.12);
+        border-color: rgba(100, 220, 170, 0.4);
+      }
+      .voice-badge.browser {
+        color: #f0c36e;
+        background: rgba(197, 142, 52, 0.14);
+        border-color: rgba(240, 195, 110, 0.45);
+      }
+      html[dir="rtl"] .voice-badge {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 13px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 100;
+        bottom: 26px;
+        inset-inline: 0;
+        margin: 0 auto;
+        width: fit-content;
+        max-width: min(90vw, 520px);
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: #1b1714;
+        color: #f7ebd7;
+        border: 1px solid var(--brass);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        text-align: center;
+        animation: toastIn 0.5s cubic-bezier(0.2, 1, 0.3, 1) both;
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ---------- layout ---------- */
       .layout {
         display: grid;
-        grid-template-columns: 1fr 336px;
+        grid-template-columns: 1fr 352px;
         grid-template-areas: "chat suspects" "chat evidence";
         grid-template-rows: auto 1fr;
-        gap: 18px;
+        gap: 22px 26px;
         align-items: start;
       }
-      @media (max-width: 860px) {
+      @media (max-width: 880px) {
         header {
           flex-direction: column;
           align-items: flex-start;
@@ -368,20 +501,6 @@
           grid-template-rows: auto;
         }
       }
-      .box {
-        background: var(--paper-card);
-        border: 1.5px solid var(--line-dark);
-        border-radius: 6px;
-        padding: 16px;
-        box-shadow:
-          0 2px 0 var(--line-dark),
-          0 12px 26px rgba(27, 23, 20, 0.08);
-      }
-      .chat {
-        grid-area: chat;
-        display: flex;
-        flex-direction: column;
-      }
       .suspects-box {
         grid-area: suspects;
       }
@@ -389,14 +508,76 @@
         grid-area: evidence;
       }
 
+      /* ---------- the transcript sheet on the desk ---------- */
+      .chat {
+        grid-area: chat;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 22px 20px 18px;
+        color: var(--ink);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 30%),
+          var(--paper-card);
+        border-radius: 4px 4px 6px 6px;
+        box-shadow:
+          0 1px 0 #fff inset,
+          0 2px 0 #cdbd9c,
+          0 4px 0 #e4d8bd,
+          0 6px 0 #bfae8b,
+          0 28px 50px rgba(0, 0, 0, 0.55);
+        transform: rotate(-0.35deg);
+        transform-origin: 50% 0;
+      }
+      html[dir="rtl"] .chat {
+        transform: rotate(0.35deg);
+      }
+      .chat::before {
+        content: "";
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 120px;
+        height: 28px;
+        margin-left: -60px;
+        background: rgba(240, 220, 160, 0.62);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        transform: rotate(-2deg);
+        clip-path: polygon(
+          0 8%,
+          6% 0,
+          12% 10%,
+          18% 0,
+          100% 0,
+          100% 100%,
+          94% 92%,
+          88% 100%,
+          82% 92%,
+          0 100%
+        );
+      }
+      .chat::after {
+        content: "";
+        position: absolute;
+        right: -34px;
+        bottom: 54px;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        border: 7px solid rgba(92, 50, 22, 0.2);
+        border-bottom-color: rgba(92, 50, 22, 0.08);
+        filter: blur(0.6px);
+        pointer-events: none;
+        transform: rotate(18deg);
+      }
       .chat-head {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 10px;
         padding-bottom: 10px;
-        margin-bottom: 12px;
-        border-bottom: 1px dashed var(--line-dark);
+        margin-bottom: 10px;
+        border-bottom: 2px solid var(--ink);
       }
       #who {
         font-weight: 700;
@@ -432,32 +613,85 @@
         gap: 5px;
       }
       .dot {
-        width: 15px;
-        height: 8px;
-        border-radius: 2px;
-        background: var(--brass-bright);
-        border: 1px solid var(--brass);
+        width: 9px;
+        height: 22px;
+        border-radius: 5px 5px 2px 2px;
+        background: linear-gradient(180deg, #e7b25a 0 30%, #b4781f 30%);
+        border: 1px solid #7a4f12;
         transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .dot.used {
         background: transparent;
         border-style: dashed;
         border-color: var(--line-dark);
-        transform: scale(0.85);
+        transform: translateY(5px) scale(0.85);
       }
 
+      .logwrap {
+        position: relative;
+        border-radius: 4px;
+        background:
+          repeating-linear-gradient(
+            180deg,
+            transparent 0 31px,
+            rgba(80, 110, 150, 0.16) 31px 32px
+          ),
+          linear-gradient(
+            90deg,
+            transparent 38px,
+            rgba(190, 70, 70, 0.28) 38px 39px,
+            transparent 39px
+          ),
+          var(--paper);
+        border: 1px solid var(--line-dark);
+        box-shadow: inset 0 2px 10px rgba(27, 23, 20, 0.08);
+      }
+      html[dir="rtl"] .logwrap {
+        background:
+          repeating-linear-gradient(
+            180deg,
+            transparent 0 31px,
+            rgba(80, 110, 150, 0.16) 31px 32px
+          ),
+          linear-gradient(
+            270deg,
+            transparent 38px,
+            rgba(190, 70, 70, 0.28) 38px 39px,
+            transparent 39px
+          ),
+          var(--paper);
+      }
+      .wm {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        font-family: var(--mono);
+        font-weight: 700;
+        font-size: clamp(30px, 6vw, 62px);
+        letter-spacing: 8px;
+        color: rgba(158, 42, 43, 0.1);
+        transform: rotate(-14deg);
+        user-select: none;
+      }
+      html[dir="rtl"] .wm {
+        font-family: var(--calligraphy);
+        letter-spacing: 0;
+        font-size: clamp(44px, 8vw, 84px);
+      }
       #log {
+        position: relative;
         display: flex;
         flex-direction: column;
         gap: 12px;
-        height: 54vh;
+        height: 52vh;
         min-height: 320px;
         overflow-y: auto;
-        padding: 16px;
-        background: var(--paper);
-        border: 1px solid var(--line-dark);
-        border-radius: 4px;
-        box-shadow: inset 0 2px 8px rgba(27, 23, 20, 0.06);
+        padding: 16px 16px 16px 50px;
+      }
+      html[dir="rtl"] #log {
+        padding: 16px 50px 16px 16px;
       }
       .empty {
         margin: auto;
@@ -502,10 +736,11 @@
       }
       .msg {
         margin: 0;
-        max-width: 82%;
-        padding: 10px 14px;
-        border-radius: 8px;
+        max-width: 84%;
+        padding: 9px 14px;
+        border-radius: 3px 10px 10px 10px;
         overflow-wrap: anywhere;
+        box-shadow: 0 2px 0 rgba(27, 23, 20, 0.1);
         animation: msgSlide 0.28s cubic-bezier(0.2, 1, 0.3, 1);
         transition: box-shadow 0.3s;
       }
@@ -529,6 +764,11 @@
         margin-bottom: 2px;
         color: var(--ink-soft);
       }
+      html[dir="rtl"] .msg b {
+        font-family: var(--arabic);
+        font-size: 13px;
+        letter-spacing: 0;
+      }
       .msg span.txt {
         display: block;
       }
@@ -536,6 +776,7 @@
         align-self: flex-end;
         background: var(--you-bg);
         border: 1px solid var(--you-line);
+        border-radius: 10px 3px 10px 10px;
       }
       .msg.them {
         align-self: flex-start;
@@ -543,7 +784,9 @@
         border: 1px solid var(--them-line);
       }
       .msg.talking {
-        box-shadow: 0 0 0 3px rgba(197, 142, 52, 0.22);
+        box-shadow:
+          0 0 0 3px rgba(197, 142, 52, 0.28),
+          0 2px 0 rgba(27, 23, 20, 0.1);
       }
 
       .eq {
@@ -593,25 +836,32 @@
       .row {
         display: flex;
         gap: 8px;
-        margin-top: 12px;
+        margin-top: 14px;
         align-items: center;
       }
       #q {
         flex: 1;
         min-width: 0;
-        background: var(--paper);
-        border: 1.5px solid var(--line-dark);
-        border-radius: 6px;
-        padding: 11px 14px;
+        background: #1d1611;
+        color: #f7ebd7;
+        border: 1.5px solid #3b2c1f;
+        border-radius: 999px;
+        padding: 12px 20px;
         font-size: 16px;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
         transition:
           border-color 0.2s,
           box-shadow 0.2s;
       }
+      #q::placeholder {
+        color: #8d7c63;
+      }
       #q:focus {
         outline: none;
-        border-color: var(--brass);
-        box-shadow: 0 0 0 3px rgba(197, 142, 52, 0.2);
+        border-color: var(--brass-bright);
+        box-shadow:
+          inset 0 2px 8px rgba(0, 0, 0, 0.5),
+          0 0 0 3px rgba(197, 142, 52, 0.25);
       }
       .mic {
         width: 46px;
@@ -643,39 +893,75 @@
           box-shadow: 0 0 0 12px rgba(158, 42, 43, 0);
         }
       }
+      #askBtn {
+        border-radius: 999px;
+        padding: 11px 24px;
+      }
 
+      /* ---------- suspects: polaroids taped to the desk ---------- */
+      .suspects-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 6px 4px 4px;
+      }
       .suspect {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+        position: relative;
+        display: block;
         width: 100%;
-        text-align: start;
-        margin-bottom: 10px;
-        padding: 10px 12px;
-        border-radius: 6px;
-        background: var(--paper);
-        border: 1.5px solid var(--line-dark);
+        padding: 9px 9px 12px;
+        text-align: center;
+        overflow: visible;
+        background: #f6f1e6;
+        border: 0;
+        border-radius: 3px;
+        box-shadow:
+          0 10px 22px rgba(0, 0, 0, 0.55),
+          0 1px 0 #fff inset;
+        transform: rotate(-3deg);
+        filter: saturate(0.7) brightness(0.82);
+        transition:
+          transform 0.35s cubic-bezier(0.2, 1.3, 0.35, 1),
+          filter 0.3s,
+          box-shadow 0.3s;
+      }
+      .suspect:nth-child(2) {
+        transform: rotate(2.6deg);
+      }
+      .suspect::before {
+        content: "";
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        width: 62px;
+        height: 20px;
+        margin-left: -31px;
+        background: rgba(240, 220, 160, 0.7);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        transform: rotate(3deg);
+      }
+      .suspect:hover:not(:disabled) {
+        transform: rotate(-1deg) translateY(-3px);
+        box-shadow: 0 16px 28px rgba(0, 0, 0, 0.55);
+        filter: none;
       }
       .suspect.active {
-        background: var(--them-bg);
-        border-color: var(--brass);
-        box-shadow: 0 3px 0 var(--brass);
+        filter: none;
+        transform: rotate(0deg) translateY(-8px) scale(1.04);
+        box-shadow:
+          0 0 0 2px #ff6b6e,
+          0 0 34px rgba(255, 190, 110, 0.4),
+          0 20px 34px rgba(0, 0, 0, 0.6);
+        z-index: 2;
       }
       .avatar {
-        flex: none;
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
         overflow: hidden;
-        border: 2px solid var(--line-dark);
+        border-radius: 2px;
         background: var(--paper-deep);
-        transition:
-          border-color 0.2s,
-          transform 0.25s;
-      }
-      .suspect.active .avatar {
-        border-color: var(--brass);
-        transform: scale(1.04);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
       }
       .avatar svg {
         width: 100%;
@@ -716,20 +1002,14 @@
         transform-origin: center;
         transform-box: fill-box;
       }
-      .suspect.speaking .avatar {
-        border-color: var(--wax);
-        animation: portraitBounce 0.45s ease-in-out infinite alternate;
+      .suspect.speaking {
+        box-shadow:
+          0 0 0 2px #ff6b6e,
+          0 0 46px rgba(255, 150, 90, 0.6),
+          0 20px 34px rgba(0, 0, 0, 0.6);
       }
       .suspect.speaking .mouth {
         animation: talkJaw 0.22s ease-in-out infinite alternate;
-      }
-      @keyframes portraitBounce {
-        from {
-          transform: scale(1.03) rotate(-1deg);
-        }
-        to {
-          transform: scale(1.08) rotate(1.5deg);
-        }
       }
       @keyframes talkJaw {
         from {
@@ -739,77 +1019,191 @@
           transform: scaleY(1.85);
         }
       }
+      .suspect-info {
+        display: block;
+        padding-top: 7px;
+        color: var(--ink);
+      }
       .suspect-info b {
         display: block;
-        font-size: 16px;
-        line-height: 1.2;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 18px;
+        line-height: 1.25;
       }
       .suspect-info small {
         display: block;
         color: var(--ink-soft);
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+      html[dir="rtl"] .suspect-info small {
+        font-family: var(--arabic);
         font-size: 12.5px;
+        letter-spacing: 0;
+        text-transform: none;
       }
       .accuse-btn {
         width: 100%;
-        margin-top: 6px;
-        border-color: var(--wax);
-        color: var(--wax);
+        margin-top: 22px;
+        padding: 13px;
+        border: 1.5px solid #ff6b6e;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(158, 42, 43, 0.9),
+          rgba(110, 24, 26, 0.95)
+        );
+        color: #fff2e4;
         font-weight: 700;
+        font-size: 17px;
+        letter-spacing: 0.4px;
+        box-shadow:
+          0 0 22px rgba(255, 59, 64, 0.25),
+          0 6px 0 #4c1112;
       }
       .accuse-btn:hover:not(:disabled) {
-        background: rgba(158, 42, 43, 0.09);
-        box-shadow: 0 3px 0 var(--wax);
+        background: linear-gradient(180deg, #b8393a, #8b1f21);
+        border-color: #ff8a8c;
+        box-shadow:
+          0 0 30px rgba(255, 59, 64, 0.45),
+          0 6px 0 #4c1112;
       }
 
+      /* ---------- evidence: corkboard with red string ---------- */
+      .evidence-box {
+        position: relative;
+        isolation: isolate;
+        padding: 18px 16px 22px;
+        border-radius: 6px;
+        border: 9px solid #3a2414;
+        border-image: linear-gradient(135deg, #5a3a20, #2e1b0e 50%, #4a2e18) 1;
+        background:
+          radial-gradient(rgba(60, 35, 15, 0.28) 1px, transparent 1.6px) 0 0 /
+            7px 7px,
+          radial-gradient(rgba(255, 232, 190, 0.14) 1px, transparent 1.6px) 3px
+            3px / 9px 9px,
+          linear-gradient(145deg, #b88b58, #9a7043 55%, #a77b4a);
+        box-shadow:
+          inset 0 0 40px rgba(0, 0, 0, 0.45),
+          0 24px 44px rgba(0, 0, 0, 0.5);
+      }
+      .evidence-box h2 {
+        display: inline-flex;
+        gap: 14px;
+        margin: 0 0 20px;
+        padding: 4px 12px;
+        background: #f6f1e6;
+        color: var(--ink);
+        border-radius: 2px;
+        transform: rotate(-1.4deg);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      }
+      #strings {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: visible;
+      }
+      #strings path {
+        fill: none;
+        stroke: #d0272d;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.45));
+      }
+      #strings path.draw {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: stringDraw 0.7s 0.3s ease-out forwards;
+      }
+      @keyframes stringDraw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
       #evidence {
+        position: relative;
+        z-index: 1;
         list-style: none;
         margin: 0;
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 26px;
       }
       #evidence li {
         position: relative;
-        padding: 10px 26px;
-        border-radius: 4px;
-        background: var(--paper);
-        border: 1px solid var(--line-dark);
+        padding: 16px 14px 12px;
+        color: var(--ink);
+        border-radius: 2px;
+        background: linear-gradient(180deg, #fbf7ee, #f1e9d6);
         font-size: 14.5px;
-        animation: pinDrop 0.38s cubic-bezier(0.2, 1.35, 0.35, 1);
+        line-height: 1.55;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        transform: rotate(1.2deg);
+        animation: pinDrop 0.42s cubic-bezier(0.2, 1.35, 0.35, 1);
+      }
+      #evidence li:nth-child(even) {
+        transform: rotate(-1.4deg);
+        margin-inline-start: 10px;
+      }
+      #evidence li:nth-child(3n) {
+        transform: rotate(0.5deg);
+        margin-inline-end: 10px;
       }
       #evidence li::after {
         content: "";
         position: absolute;
-        inset-inline-start: 9px;
-        top: 15px;
-        width: 8px;
-        height: 8px;
+        top: -7px;
+        left: 50%;
+        width: 15px;
+        height: 15px;
+        margin-left: -7px;
         border-radius: 50%;
-        background: radial-gradient(circle at 30% 30%, #f3d28a, var(--brass));
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        background: radial-gradient(
+          circle at 32% 30%,
+          #ffd6d6,
+          #d0272d 55%,
+          #7c1013
+        );
+        box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5);
       }
       #evidence li.decisive {
-        background: var(--them-bg);
-        border: 1.5px solid var(--wax);
-      }
-      #evidence li.decisive::after {
-        background: radial-gradient(circle at 30% 30%, #ff8587, var(--wax));
+        background: linear-gradient(180deg, #fff3da, #f6e2b8);
+        box-shadow:
+          0 0 0 2px #d0272d,
+          0 8px 16px rgba(0, 0, 0, 0.45);
       }
       #evidence li.decisive::before {
         content: attr(data-label);
-        display: block;
+        display: table;
+        margin-bottom: 4px;
+        padding: 0 9px;
+        border-radius: 2px;
+        background: #b8282c;
+        color: #fff2e4;
         font-family: var(--mono);
         font-size: 10px;
         font-weight: 700;
-        color: var(--wax);
-        letter-spacing: 0.7px;
+        letter-spacing: 1px;
+      }
+      html[dir="rtl"] #evidence li.decisive::before {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 12px;
       }
       #evidence li.none {
-        color: var(--ink-soft);
-        border-style: dashed;
-        padding: 14px 12px;
+        background: rgba(246, 241, 230, 0.55);
+        color: #5a3f22;
+        border: 2px dashed rgba(60, 35, 15, 0.5);
+        box-shadow: none;
+        padding: 18px 12px;
         text-align: center;
+        transform: none;
       }
       #evidence li.none::after {
         display: none;
@@ -820,80 +1214,61 @@
       @keyframes pinDrop {
         from {
           opacity: 0;
-          transform: translateY(-16px) scale(1.12) rotate(3deg);
+          translate: 0 -22px;
+          scale: 1.14;
         }
         to {
           opacity: 1;
-          transform: none;
+          translate: 0 0;
+          scale: 1;
         }
       }
 
-      /* Steam teaser */
-      .teaser {
-        --n: 4;
-        position: relative;
-        margin-top: 18px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 16px 20px;
-        background: linear-gradient(120deg, #1b1714, #2b211a);
-        color: #f7ebd7;
-        border: 1.5px solid var(--brass);
-        border-radius: 6px;
-        overflow: hidden;
-        box-shadow: 0 12px 26px rgba(27, 23, 20, 0.18);
+      /* ---------- case file overlay ---------- */
+      .casefile-btn {
+        background: rgba(240, 195, 110, 0.14) !important;
+        border-color: rgba(240, 195, 110, 0.5) !important;
+        color: var(--gold) !important;
       }
-      .teaser::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 30%;
-        left: -40%;
-        background: linear-gradient(
-          100deg,
-          transparent,
-          rgba(251, 227, 167, 0.14),
-          transparent
-        );
-        transform: skewX(-20deg);
-        animation: shine 5s ease-in-out infinite;
+      .cf-folder {
+        text-align: start;
+        max-width: 600px;
       }
-      .ribbon {
-        flex: none;
-        padding: 6px 14px;
-        border-radius: 999px;
-        background: var(--wax);
-        font-family: var(--mono);
-        font-weight: 700;
-        letter-spacing: 2px;
-        font-size: 12px;
-        animation: sealPulse 2.4s ease-in-out infinite;
+      .cf-item {
+        padding: 14px 0;
+        border-top: 1px dashed rgba(240, 195, 110, 0.25);
       }
-      html[dir="rtl"] .ribbon {
-        font-family: var(--arabic);
-        letter-spacing: 0;
-        font-size: 15px;
+      .cf-item:first-of-type {
+        border-top: 0;
       }
-      .teaser b {
+      .cf-item small {
         display: block;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        letter-spacing: 1.6px;
+        color: var(--gold);
+        font-weight: 700;
+      }
+      html[dir="rtl"] .cf-item small {
+        font-family: var(--arabic);
+        font-size: 14px;
+        letter-spacing: 0;
+      }
+      .cf-item p {
+        margin: 4px 0 0;
         font-size: 17px;
-        color: #fbe3a7;
+        color: #f1e3c8;
       }
-      .teaser p {
-        margin: 2px 0 0;
-        color: #d8c8a8;
-        font-size: 14.5px;
+      .cf-folder .kicker,
+      .cf-folder .accuse-title {
+        text-align: center;
       }
-      @media (max-width: 640px) {
-        .teaser {
-          flex-direction: column;
-          align-items: flex-start;
-        }
+      .cf-folder > button {
+        display: block;
+        margin: 18px auto 0;
       }
 
-      /* accuse dossier */
+      /* ---------- accuse: dark dossier ---------- */
       .overlay {
         position: fixed;
         inset: 0;
@@ -902,8 +1277,8 @@
         place-items: center;
         padding: 20px;
         overflow-y: auto;
-        background: rgba(27, 23, 20, 0.62);
-        backdrop-filter: blur(5px);
+        background: rgba(8, 5, 3, 0.78);
+        backdrop-filter: blur(8px);
         transition:
           opacity 0.45s ease,
           transform 0.45s ease;
@@ -916,21 +1291,27 @@
       .folder {
         position: relative;
         width: 100%;
-        max-width: 520px;
-        padding: 30px 28px 26px;
+        max-width: 560px;
+        padding: 34px 28px 26px;
         text-align: center;
-        background: var(--paper-card);
-        border: 2px solid var(--line-dark);
-        border-radius: 6px;
+        color: #f1e3c8;
+        background: linear-gradient(
+          180deg,
+          rgba(40, 27, 18, 0.96),
+          rgba(22, 14, 9, 0.97)
+        );
+        border: 1px solid rgba(240, 195, 110, 0.35);
+        border-radius: 22px;
         box-shadow:
-          0 4px 0 var(--brass),
-          0 26px 60px rgba(27, 23, 20, 0.42);
+          0 0 0 1px rgba(0, 0, 0, 0.6),
+          0 40px 90px rgba(0, 0, 0, 0.7),
+          inset 0 1px 0 rgba(255, 230, 190, 0.1);
         animation: folderOpen 0.5s cubic-bezier(0.18, 1, 0.32, 1);
       }
       @keyframes folderOpen {
         from {
           opacity: 0;
-          transform: translateY(24px) rotate(-1.5deg);
+          transform: translateY(24px) scale(0.96);
         }
         to {
           opacity: 1;
@@ -939,10 +1320,10 @@
       }
       .wax-seal {
         position: absolute;
-        top: -20px;
-        inset-inline-end: 24px;
-        width: 56px;
-        height: 56px;
+        top: -22px;
+        inset-inline-end: 26px;
+        width: 58px;
+        height: 58px;
         border-radius: 50%;
         display: grid;
         place-items: center;
@@ -954,16 +1335,20 @@
         );
         color: #f7ebd7;
         font-family: var(--mono);
-        font-size: 10px;
+        font-size: 9.5px;
         font-weight: 700;
         border: 2px solid #5b1314;
-        box-shadow: 0 5px 12px rgba(27, 23, 20, 0.35);
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
         transform: rotate(12deg);
+      }
+      html[dir="rtl"] .wax-seal {
+        font-family: var(--arabic);
+        font-size: 13px;
       }
       .kicker {
         margin: 0 0 6px;
         font-family: var(--mono);
-        color: var(--brass);
+        color: var(--gold);
         letter-spacing: 2px;
         font-size: 12px;
         font-weight: 700;
@@ -974,26 +1359,68 @@
         font-size: 14px;
       }
       .accuse-title {
-        margin: 6px 0 0;
         display: block;
-        border: none;
-        font-family: var(--arabic);
-        font-size: 24px;
-        color: var(--ink);
+        margin: 6px 0 0;
+        font-family: var(--display);
+        font-size: 30px;
+        font-weight: 800;
+        color: #fff4de;
         text-transform: none;
+        letter-spacing: -0.3px;
+      }
+      html[dir="rtl"] .accuse-title {
+        font-size: 30px;
+        font-family: var(--display);
         letter-spacing: 0;
       }
       .choices {
-        display: flex;
-        justify-content: center;
-        gap: 14px;
-        margin: 20px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 26px 0 20px;
       }
       .choices button {
-        min-width: 140px;
-        font-weight: 700;
-        font-size: 17px;
-        padding: 12px 16px;
+        display: block;
+        padding: 10px 10px 14px;
+        background: #f6f1e6;
+        border: 0;
+        border-radius: 4px;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+        transform: rotate(-2deg);
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 19px;
+      }
+      .choices button + button {
+        transform: rotate(2deg);
+      }
+      .choices .av {
+        display: block;
+        aspect-ratio: 1;
+        margin-bottom: 8px;
+        overflow: hidden;
+        border-radius: 2px;
+      }
+      .choices .av svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .choices button:hover:not(:disabled) {
+        transform: rotate(0) translateY(-6px) scale(1.05);
+        box-shadow:
+          0 0 0 3px #ff6b6e,
+          0 0 40px rgba(255, 90, 90, 0.45),
+          0 22px 34px rgba(0, 0, 0, 0.6);
+      }
+      #closeAccuse {
+        background: transparent;
+        color: #d9c7a3;
+        border-color: rgba(240, 195, 110, 0.3);
+      }
+      #closeAccuse:hover:not(:disabled) {
+        color: #fff4de;
+        box-shadow: none;
       }
 
       /* story splash */
@@ -1159,24 +1586,6 @@
           filter: none;
         }
       }
-      .pill {
-        display: inline-block;
-        margin-top: 16px;
-        padding: 6px 16px;
-        border-radius: 999px;
-        border: 1px solid var(--brass-bright);
-        color: #fbe3a7;
-        background: rgba(197, 142, 52, 0.14);
-        font-family: var(--mono);
-        font-size: 12px;
-        letter-spacing: 1.4px;
-        animation: fadeUp 0.8s 1.4s both;
-      }
-      html[dir="rtl"] .pill {
-        font-family: var(--arabic);
-        letter-spacing: 0;
-        font-size: 15px;
-      }
       .sctl {
         position: absolute;
         bottom: 28px;
@@ -1274,217 +1683,511 @@
         }
       }
 
-      /* verdict */
+      /* ================= RESULT SCREEN (2026) ================= */
       .verdict {
+        --acc: #f3c969;
+        --acc-2: #5be0a8;
+        --acc-ink: #2a1c05;
         position: fixed;
         inset: 0;
         z-index: 90;
-        background: #000;
-        overflow: hidden;
+        overflow-y: auto;
+        background: #060403;
+        color: #f7ebd7;
         opacity: 0;
         transition: opacity 0.9s ease;
+      }
+      .verdict.lose {
+        --acc: #ff5b61;
+        --acc-2: #7aa7ff;
+        --acc-ink: #fff0e8;
       }
       .verdict.on {
         opacity: 1;
       }
       .vblur {
-        position: absolute;
+        position: fixed;
         inset: -12%;
         width: 124%;
         height: 124%;
         object-fit: cover;
-        filter: blur(28px) brightness(0.45);
-        transition: filter 3.5s ease;
+        filter: blur(46px) saturate(1.3) brightness(0.5);
+        transition: filter 3s ease;
       }
-      .vbg {
+      .verdict.lose .vblur {
+        filter: blur(46px) grayscale(0.8) brightness(0.32);
+      }
+      .vaura {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 55% 50% at 24% 40%,
+            color-mix(in srgb, var(--acc) 30%, transparent),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 45% 45% at 82% 78%,
+            color-mix(in srgb, var(--acc-2) 20%, transparent),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse at center,
+            transparent 50%,
+            rgba(0, 0, 0, 0.7)
+          );
+        animation: auraDrift 9s ease-in-out infinite alternate;
+      }
+      @keyframes auraDrift {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.08) translate(1%, -1%);
+        }
+      }
+      .vgrain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: var(--grain);
+        opacity: 0.08;
+        mix-blend-mode: overlay;
+      }
+      .vwrap {
+        position: relative;
+        min-height: 100%;
+        display: grid;
+        grid-template-columns: minmax(240px, 400px) minmax(0, 560px);
+        gap: clamp(36px, 6vw, 72px);
+        align-items: center;
+        justify-content: center;
+        padding: 40px 36px;
+      }
+      @media (max-width: 860px) {
+        .vwrap {
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+          gap: 44px;
+          padding: 36px 18px 48px;
+        }
+      }
+      .vmedia {
+        position: relative;
+        width: min(100%, calc(76vh * 640 / 736));
+        max-width: 400px;
+        aspect-ratio: 640 / 736;
+        transform: perspective(1200px) rotateY(calc(var(--dir) * 5deg))
+          rotateX(2deg);
+        opacity: 0;
+        transition:
+          opacity 1s ease 0.2s,
+          transform 1.2s cubic-bezier(0.2, 1, 0.3, 1) 0.2s;
+      }
+      .verdict.on .vmedia {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(calc(var(--dir) * -3deg))
+          rotateX(0deg);
+      }
+      .vframe {
         position: absolute;
         inset: 0;
+        overflow: hidden;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          0 0 0 8px rgba(255, 255, 255, 0.04),
+          0 0 80px color-mix(in srgb, var(--acc) 38%, transparent),
+          0 40px 90px rgba(0, 0, 0, 0.7);
+      }
+      .vframe video {
         width: 100%;
         height: 100%;
-        object-fit: contain;
-        transition: filter 3.5s ease;
+        object-fit: cover;
+        display: block;
+        transition: filter 3s ease;
       }
-      .verdict.lose.on .vbg {
-        filter: grayscale(0.8) brightness(0.55);
+      .verdict.lose .vframe video {
+        filter: grayscale(0.75) brightness(0.62) contrast(1.08);
       }
-      .verdict.lose.on .vblur {
-        filter: blur(28px) grayscale(0.8) brightness(0.3);
-      }
-      .vshade {
+      .vframe::after {
+        content: "";
         position: absolute;
         inset: 0;
-        background: radial-gradient(
-          ellipse at center,
-          transparent 55%,
-          rgba(0, 0, 0, 0.6)
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.1),
+          transparent 18%,
+          transparent 62%,
+          rgba(0, 0, 0, 0.55)
         );
         pointer-events: none;
       }
-      .vcontent {
+      .seal {
         position: absolute;
-        inset: 0;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
+        z-index: 3;
+        inset-inline-end: -26px;
+        bottom: -30px;
+        width: 136px;
+        height: 136px;
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 2px;
         text-align: center;
-        padding: clamp(18px, 5vh, 46px) 24px clamp(16px, 4vh, 34px);
-      }
-      .vtop {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .vbottom {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
-        padding-top: 50px;
-        margin-bottom: -6px;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
-      }
-      .stamp {
-        --c: #ff5a5e;
-        position: relative;
+        color: var(--acc-ink);
+        background: radial-gradient(
+          circle at 32% 28%,
+          color-mix(in srgb, var(--acc) 55%, #fff),
+          var(--acc) 55%,
+          color-mix(in srgb, var(--acc) 55%, #000)
+        );
+        box-shadow:
+          0 0 0 3px color-mix(in srgb, var(--acc) 40%, #000),
+          0 0 50px color-mix(in srgb, var(--acc) 55%, transparent),
+          0 18px 34px rgba(0, 0, 0, 0.6);
         opacity: 0;
-        padding: 10px 30px;
-        border: 7px double var(--c);
-        border-radius: 10px;
-        color: var(--c);
+        transform: scale(3.2) rotate(-24deg);
+      }
+      .verdict.lose .seal {
+        background: radial-gradient(
+          circle at 32% 28%,
+          #ff8a8d,
+          var(--acc) 50%,
+          #7c1216
+        );
+      }
+      .seal::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        border: 2px dashed color-mix(in srgb, var(--acc-ink) 55%, transparent);
+      }
+      .seal svg {
+        width: 40px;
+        height: 40px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 3.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .seal span {
         font-family: var(--mono);
-        text-transform: uppercase;
         font-weight: 700;
-        letter-spacing: 4px;
-        background: rgba(0, 0, 0, 0.35);
-        backdrop-filter: blur(3px);
-        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
-        transform: scale(3.4) rotate(-20deg);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        max-width: 92px;
+        line-height: 1.2;
       }
-      .verdict.lose .stamp {
-        --c: #eadbbb;
-      }
-      .stamp span {
-        display: block;
-        font-size: clamp(30px, 7vw, 72px);
-        line-height: 1.25;
-      }
-      .stamp small {
-        display: block;
-        font-size: clamp(13px, 2.2vw, 22px);
-        letter-spacing: 6px;
-      }
-      html[dir="rtl"] .stamp {
-        font-family: var(--calligraphy);
+      html[dir="rtl"] .seal span {
+        font-family: var(--display);
         letter-spacing: 0;
+        font-size: 14px;
       }
-      html[dir="rtl"] .stamp small {
-        letter-spacing: 0;
-        font-family: var(--arabic);
+      .seal.slam {
+        animation: sealSlam 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
       }
-      .stamp.slam {
-        animation: slam 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) forwards;
-      }
-      @keyframes slam {
+      @keyframes sealSlam {
         0% {
           opacity: 0;
-          transform: scale(3.4) rotate(-20deg);
+          transform: scale(3.2) rotate(-24deg);
         }
-        60% {
+        62% {
           opacity: 1;
-          transform: scale(0.93) rotate(-5deg);
+          transform: scale(0.9) rotate(-9deg);
         }
         100% {
           opacity: 1;
-          transform: scale(1) rotate(-5deg);
+          transform: scale(1) rotate(-9deg);
         }
       }
-      .stamp::after {
-        content: "";
+      .seal-wave {
         position: absolute;
-        inset: -10px;
-        border-radius: 16px;
-        border: 3px solid var(--c);
+        z-index: 2;
+        inset-inline-end: -26px;
+        bottom: -30px;
+        width: 136px;
+        height: 136px;
+        border-radius: 50%;
+        border: 3px solid var(--acc);
         opacity: 0;
+        pointer-events: none;
       }
-      .stamp.slam::after {
-        animation: shock 0.8s ease-out 0.35s;
+      .seal-wave.go {
+        animation: wave 0.9s ease-out 0.38s;
       }
-      @keyframes shock {
+      .seal-wave.go.b {
+        animation-delay: 0.55s;
+      }
+      @keyframes wave {
         from {
-          opacity: 0.85;
+          opacity: 0.9;
           transform: scale(1);
         }
         to {
           opacity: 0;
-          transform: scale(1.8);
+          transform: scale(3.4);
         }
       }
-      .vline {
-        margin: 0;
-        max-width: 620px;
-        opacity: 0;
-        transform: translateY(14px);
-        transition: all 0.8s ease;
-        color: #f7ebd7;
-        font-size: clamp(18px, 2.8vw, 26px);
-        text-shadow: 0 2px 14px #000;
-      }
-      .vbtns {
-        opacity: 0;
-        transform: translateY(14px);
-        transition: all 0.8s ease 0.3s;
-      }
-      .vsoon {
-        margin: 0;
-        max-width: 560px;
-        opacity: 0;
-        transition: opacity 0.8s ease 0.6s;
-        color: #e5d5b6;
-        font-size: 14px;
-      }
-      .vcontent.show .vline,
-      .vcontent.show .vbtns {
-        opacity: 1;
-        transform: none;
-      }
-      .vcontent.show .vsoon {
-        opacity: 0.9;
-      }
-      .verdict.shake {
+      .verdict.shake .vmedia {
         animation: shake 0.5s;
       }
       @keyframes shake {
         10%,
         90% {
-          transform: translate(-2px, 1px);
+          translate: -2px 1px;
         }
         20%,
         80% {
-          transform: translate(4px, -2px);
+          translate: 4px -2px;
         }
         30%,
         50%,
         70% {
-          transform: translate(-9px, 3px);
+          translate: -8px 3px;
         }
         40%,
         60% {
-          transform: translate(9px, -3px);
+          translate: 8px -3px;
         }
+      }
+
+      .vpanel {
+        position: relative;
+        padding: clamp(24px, 4vw, 40px);
+        border-radius: 32px;
+        background: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.11),
+          rgba(255, 255, 255, 0.03)
+        );
+        backdrop-filter: blur(26px) saturate(1.3);
+        -webkit-backdrop-filter: blur(26px) saturate(1.3);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+      .vpanel > * {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(6px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.8s cubic-bezier(0.2, 1, 0.3, 1),
+          filter 0.7s ease;
+        transition-delay: calc(var(--i, 0) * 110ms);
+      }
+      .vpanel.show > * {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .vkicker {
+        --i: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 14px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+        color: var(--acc);
+        background: color-mix(in srgb, var(--acc) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent);
+      }
+      html[dir="rtl"] .vkicker {
+        font-family: var(--arabic);
+        letter-spacing: 0;
+        font-size: 14px;
+      }
+      .vkicker::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--acc);
+        box-shadow: 0 0 10px var(--acc);
+      }
+      .vhead {
+        --i: 1;
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(38px, 6.2vw, 68px);
+        line-height: 1.08;
+        letter-spacing: -1.5px;
+        text-transform: none;
+        color: #fff6e4;
+        display: block;
+        text-shadow: 0 0 40px color-mix(in srgb, var(--acc) 55%, transparent);
+      }
+      html[dir="rtl"] .vhead {
+        font-size: clamp(38px, 6.2vw, 64px);
+        font-family: var(--display);
+        letter-spacing: 0;
+        line-height: 1.35;
+      }
+      .vhead .w {
+        margin-inline-end: 0.22em;
+      }
+      .vline {
+        --i: 2;
+        margin: 14px 0 0;
+        font-size: clamp(17px, 2.2vw, 21px);
+        color: #e8d9ba;
+        max-width: 460px;
+      }
+      .vwho {
+        --i: 3;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 22px;
+        padding: 10px 14px;
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .vav {
+        flex: none;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid var(--acc);
+        box-shadow: 0 0 22px color-mix(in srgb, var(--acc) 45%, transparent);
+      }
+      .vav svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .vwho small {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 1.3px;
+        color: #b9a684;
+        text-transform: uppercase;
+      }
+      html[dir="rtl"] .vwho small {
+        font-family: var(--arabic);
+        font-size: 13px;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .vwho b {
+        font-family: var(--display);
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .vstats {
+        --i: 4;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+      }
+      @media (max-width: 520px) {
+        .seal,
+        .seal-wave {
+          inset-inline-end: -4px;
+          width: 112px;
+          height: 112px;
+        }
+      }
+      @media (max-width: 520px) {
+        .vstats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .stat {
+        padding: 12px 10px;
+        text-align: center;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .stat b {
+        display: block;
+        font-family: var(--mono);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--acc);
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+        line-height: 1.3;
+      }
+      .stat small {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        color: #b9a684;
+        line-height: 1.3;
+      }
+      .vbtns {
+        --i: 5;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .vbtns button.primary {
+        background: linear-gradient(
+          180deg,
+          var(--acc),
+          color-mix(in srgb, var(--acc) 70%, #000)
+        );
+        color: var(--acc-ink);
+        border-color: transparent;
+        box-shadow: 0 10px 30px color-mix(in srgb, var(--acc) 40%, transparent);
+      }
+      .vbtns button.primary:hover:not(:disabled) {
+        background: linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--acc) 85%, #fff),
+          var(--acc)
+        );
+        box-shadow: 0 14px 38px color-mix(in srgb, var(--acc) 55%, transparent);
+      }
+      .vbtns button.ghost {
+        background: rgba(255, 255, 255, 0.08);
+        color: #f7ebd7;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 10px;
+        padding: 13px 24px;
+        font-size: 17px;
+      }
+      .vbtns button.ghost:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: none;
+      }
+      .vsoon {
+        --i: 6;
+        margin: 18px 0 0;
+        font-size: 13.5px;
+        color: #a89674;
       }
       .spark {
         position: absolute;
         left: 50%;
-        top: 30%;
+        top: 50%;
         width: 8px;
         height: 8px;
         border-radius: 50%;
         background: radial-gradient(circle, #ffe7a3, #c58e34);
         animation: fly 1.3s ease-out forwards;
-        z-index: 3;
+        z-index: 4;
+        pointer-events: none;
       }
       @keyframes fly {
         from {
@@ -1498,15 +2201,16 @@
         }
       }
 
-      /* reduced motion: soften only the big movements, keep fades and transitions */
       @media (prefers-reduced-motion: reduce) {
         #motes {
           display: none;
         }
-        .sbg {
+        .sbg,
+        .lamp,
+        .vaura {
           animation: none;
         }
-        .verdict.shake {
+        .verdict.shake .vmedia {
           animation: none;
         }
       }
@@ -1514,6 +2218,9 @@
   </head>
   <body>
     <div id="motes"></div>
+    <div class="lamp"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
 
     <section id="story" class="story-screen">
       <video
@@ -1562,8 +2269,12 @@
         <p class="kicker" data-i="finalAccusation"></p>
         <h2 class="accuse-title" data-i="whoStole"></h2>
         <div class="choices">
-          <button data-name="fahad" onclick="guess('fahad')"></button>
-          <button data-name="sara" onclick="guess('sara')"></button>
+          <button data-pick="fahad" onclick="guess('fahad')">
+            <span class="av"></span><span data-name="fahad"></span>
+          </button>
+          <button data-pick="sara" onclick="guess('sara')">
+            <span class="av"></span><span data-name="sara"></span>
+          </button>
         </div>
         <button
           id="closeAccuse"
@@ -1573,29 +2284,57 @@
       </div>
     </div>
 
+    <div
+      id="casefile"
+      class="overlay"
+      hidden
+      onclick="if (event.target === this) closeCase();"
+    >
+      <div class="folder cf-folder">
+        <div class="wax-seal" data-i="rec"></div>
+        <p class="kicker" data-i="caseKicker"></p>
+        <h2 class="accuse-title" data-i="caseTitle"></h2>
+        <div id="cfBody"></div>
+        <button class="primary" onclick="closeCase()" data-i="back"></button>
+      </div>
+    </div>
+
     <section id="verdict" class="verdict" hidden>
       <video id="vBlur" class="vblur" muted playsinline></video>
-      <video id="vVid" class="vbg" muted playsinline></video>
-      <div class="vshade"></div>
-      <div class="vcontent" id="vContent">
-        <div class="vtop">
-          <div class="stamp" id="stamp">
-            <span id="stampMain"></span><small id="stampSub"></small>
+      <div class="vaura"></div>
+      <div class="vgrain"></div>
+      <div class="vwrap">
+        <div class="vmedia" id="vMedia">
+          <div class="vframe"><video id="vVid" muted playsinline></video></div>
+          <span class="seal-wave" id="wave1"></span>
+          <span class="seal-wave b" id="wave2"></span>
+          <div class="seal" id="stamp">
+            <svg viewBox="0 0 24 24"><path id="sealPath" d="" /></svg>
+            <span id="stampSub"></span>
           </div>
         </div>
-        <div class="vbottom">
+        <div class="vpanel" id="vContent">
+          <p class="vkicker" id="vKicker"></p>
+          <h2 class="vhead" id="vHead"></h2>
           <p class="vline" id="vLine"></p>
+          <div class="vwho">
+            <span class="vav" id="vAv"></span>
+            <div><small id="vWhoLbl"></small><b id="vWho"></b></div>
+          </div>
+          <div class="vstats" id="vStats"></div>
           <div class="vbtns">
             <button
               class="primary big"
               onclick="location.reload()"
               data-i="again"
             ></button>
+            <button class="ghost" onclick="share()" data-i="share"></button>
           </div>
           <p class="vsoon" data-i="soonShort"></p>
         </div>
       </div>
     </section>
+    <div class="toast" id="toast" hidden></div>
 
     <main class="pre" id="main">
       <header style="--n: 0">
@@ -1603,10 +2342,19 @@
           <h1>المحقق</h1>
           <p class="sub" data-i="sub"></p>
         </div>
+        <div class="room-tag">
+          <span class="rec"><i></i><span data-i="rec"></span></span>
+          <span data-i="room"></span>
+          <span class="clock" id="clock">00:00</span>
+        </div>
         <div class="header-tools">
-          <span class="wax-badge"
-            ><span class="wax-dot"></span><span data-i="open"></span
-          ></span>
+          <button
+            type="button"
+            class="icon-btn casefile-btn"
+            onclick="openCase()"
+            data-i="casefile"
+          ></button>
+          <span class="voice-badge" id="voiceBadge" hidden></span>
           <button
             type="button"
             class="icon-btn"
@@ -1617,7 +2365,7 @@
       </header>
 
       <div class="layout">
-        <section class="box chat" style="--n: 1">
+        <section class="chat" style="--n: 1">
           <div class="chat-head">
             <span id="who"></span>
             <div class="tries-wrap">
@@ -1625,7 +2373,10 @@
               <div class="dots" id="tries"></div>
             </div>
           </div>
-          <div id="log"><p class="empty" id="empty" data-i="empty"></p></div>
+          <div class="logwrap">
+            <div class="wm" data-i="conf"></div>
+            <div id="log"><p class="empty" id="empty" data-i="empty"></p></div>
+          </div>
           <div class="row">
             <input
               id="q"
@@ -1655,111 +2406,116 @@
           </div>
         </section>
 
-        <section class="box suspects-box" style="--n: 2">
+        <section class="suspects-box" style="--n: 2">
           <h2><span data-i="suspects"></span><span>02</span></h2>
-
-          <button
-            class="suspect active"
-            data-id="fahad"
-            onclick="choose('fahad')"
-          >
-            <span class="avatar">
-              <svg viewBox="0 0 80 80" aria-hidden="true">
-                <rect width="80" height="80" fill="#e6d6b8" />
-                <g class="char-body">
-                  <path
-                    d="M14 82 C16 60 28 54 40 54 C52 54 64 60 66 82 Z"
-                    fill="#4a3728"
-                  />
-                  <path d="M33 54 L40 67 L47 54" fill="#c58e34" />
-                  <rect
-                    x="34"
-                    y="44"
-                    width="12"
-                    height="13"
-                    rx="4"
-                    fill="#c8926a"
-                  />
-                  <ellipse cx="40" cy="34" rx="13" ry="15" fill="#d5a179" />
-                  <path
-                    d="M27 31 C27 18 33 15 41 15 C49 15 53 20 53 31 C50 25 46 23 39 23 C33 23 29 26 27 31 Z"
-                    fill="#231d1a"
-                  />
-                  <path
-                    d="M29 39 C30 46 35 49 40 49 C45 49 50 46 51 39 C48 43 44 45 40 45 C36 45 32 43 29 39 Z"
-                    fill="#231d1a"
-                  />
-                  <g class="eye-lid">
-                    <circle cx="34.5" cy="32.5" r="1.9" fill="#1b1714" />
-                    <circle cx="45.5" cy="32.5" r="1.9" fill="#1b1714" />
+          <div class="suspects-grid">
+            <button
+              class="suspect active"
+              data-id="fahad"
+              onclick="choose('fahad')"
+            >
+              <span class="avatar">
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                  <rect width="80" height="80" fill="#e6d6b8" />
+                  <g class="char-body">
+                    <path
+                      d="M14 82 C16 60 28 54 40 54 C52 54 64 60 66 82 Z"
+                      fill="#4a3728"
+                    />
+                    <path d="M33 54 L40 67 L47 54" fill="#c58e34" />
+                    <rect
+                      x="34"
+                      y="44"
+                      width="12"
+                      height="13"
+                      rx="4"
+                      fill="#c8926a"
+                    />
+                    <ellipse cx="40" cy="34" rx="13" ry="15" fill="#d5a179" />
+                    <path
+                      d="M27 31 C27 18 33 15 41 15 C49 15 53 20 53 31 C50 25 46 23 39 23 C33 23 29 26 27 31 Z"
+                      fill="#231d1a"
+                    />
+                    <path
+                      d="M29 39 C30 46 35 49 40 49 C45 49 50 46 51 39 C48 43 44 45 40 45 C36 45 32 43 29 39 Z"
+                      fill="#231d1a"
+                    />
+                    <g class="eye-lid">
+                      <circle cx="34.5" cy="32.5" r="1.9" fill="#1b1714" />
+                      <circle cx="45.5" cy="32.5" r="1.9" fill="#1b1714" />
+                    </g>
+                    <path
+                      d="M31 28.5 L37 29.5 M49 28.5 L43 29.5"
+                      stroke="#231d1a"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                    <ellipse
+                      class="mouth"
+                      cx="40"
+                      cy="42"
+                      rx="3.2"
+                      ry="1.3"
+                      fill="#6b3b29"
+                    />
                   </g>
-                  <path
-                    d="M31 28.5 L37 29.5 M49 28.5 L43 29.5"
-                    stroke="#231d1a"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                  />
-                  <ellipse
-                    class="mouth"
-                    cx="40"
-                    cy="42"
-                    rx="3.2"
-                    ry="1.3"
-                    fill="#6b3b29"
-                  />
-                </g>
-              </svg>
-            </span>
-            <span class="suspect-info"
-              ><b data-name="fahad"></b><small data-i="roleFahad"></small
-            ></span>
-          </button>
-
-          <button class="suspect" data-id="sara" onclick="choose('sara')">
-            <span class="avatar">
-              <svg viewBox="0 0 80 80" aria-hidden="true">
-                <rect width="80" height="80" fill="#dce5e0" />
-                <g class="char-body">
-                  <path
-                    d="M12 82 C15 58 26 52 40 52 C54 52 65 58 68 82 Z"
-                    fill="#2b4c42"
-                  />
-                  <path
-                    d="M23 48 C23 22 30 14 40 14 C50 14 57 22 57 48 L60 72 C52 60 47 56 40 56 C33 56 28 60 20 72 Z"
-                    fill="#8b3a3a"
-                  />
-                  <path
-                    d="M26 42 C26 26 32 20 40 20 C48 20 54 26 54 42 C52 50 47 54 40 54 C33 54 28 50 26 42 Z"
-                    fill="#9e4747"
-                  />
-                  <ellipse cx="40" cy="36" rx="11.5" ry="13.5" fill="#e4b99b" />
-                  <g class="eye-lid">
-                    <circle cx="34.8" cy="34" r="1.8" fill="#1b1714" />
-                    <circle cx="45.2" cy="34" r="1.8" fill="#1b1714" />
+                </svg>
+              </span>
+              <span class="suspect-info"
+                ><b data-name="fahad"></b><small data-i="roleFahad"></small
+              ></span>
+            </button>
+            <button class="suspect" data-id="sara" onclick="choose('sara')">
+              <span class="avatar">
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                  <rect width="80" height="80" fill="#dce5e0" />
+                  <g class="char-body">
+                    <path
+                      d="M12 82 C15 58 26 52 40 52 C54 52 65 58 68 82 Z"
+                      fill="#2b4c42"
+                    />
+                    <path
+                      d="M23 48 C23 22 30 14 40 14 C50 14 57 22 57 48 L60 72 C52 60 47 56 40 56 C33 56 28 60 20 72 Z"
+                      fill="#8b3a3a"
+                    />
+                    <path
+                      d="M26 42 C26 26 32 20 40 20 C48 20 54 26 54 42 C52 50 47 54 40 54 C33 54 28 50 26 42 Z"
+                      fill="#9e4747"
+                    />
+                    <ellipse
+                      cx="40"
+                      cy="36"
+                      rx="11.5"
+                      ry="13.5"
+                      fill="#e4b99b"
+                    />
+                    <g class="eye-lid">
+                      <circle cx="34.8" cy="34" r="1.8" fill="#1b1714" />
+                      <circle cx="45.2" cy="34" r="1.8" fill="#1b1714" />
+                    </g>
+                    <path
+                      d="M32 30.5 Q34.5 29.3 37 30.7 M48 30.5 Q45.5 29.3 43 30.7"
+                      stroke="#3a2323"
+                      stroke-width="1.5"
+                      fill="none"
+                      stroke-linecap="round"
+                    />
+                    <ellipse
+                      class="mouth"
+                      cx="40"
+                      cy="43"
+                      rx="3"
+                      ry="1.2"
+                      fill="#9e2a2b"
+                    />
                   </g>
-                  <path
-                    d="M32 30.5 Q34.5 29.3 37 30.7 M48 30.5 Q45.5 29.3 43 30.7"
-                    stroke="#3a2323"
-                    stroke-width="1.5"
-                    fill="none"
-                    stroke-linecap="round"
-                  />
-                  <ellipse
-                    class="mouth"
-                    cx="40"
-                    cy="43"
-                    rx="3"
-                    ry="1.2"
-                    fill="#9e2a2b"
-                  />
-                </g>
-              </svg>
-            </span>
-            <span class="suspect-info"
-              ><b data-name="sara"></b><small data-i="roleSara"></small
-            ></span>
-          </button>
-
+                </svg>
+              </span>
+              <span class="suspect-info"
+                ><b data-name="sara"></b><small data-i="roleSara"></small
+              ></span>
+            </button>
+          </div>
           <button
             class="accuse-btn"
             onclick="openAccuse()"
@@ -1767,21 +2523,14 @@
           ></button>
         </section>
 
-        <section class="box evidence-box" style="--n: 3">
+        <section class="evidence-box" style="--n: 3">
           <h2>
             <span data-i="evidenceTitle"></span><span data-i="board"></span>
           </h2>
+          <svg id="strings" aria-hidden="true"></svg>
           <ul id="evidence"></ul>
         </section>
       </div>
-
-      <aside class="teaser">
-        <span class="ribbon" data-i="soon"></span>
-        <div>
-          <b data-i="teaserTitle"></b>
-          <p data-i="teaserText"></p>
-        </div>
-      </aside>
     </main>
 
     <script>
@@ -1810,17 +2559,22 @@
               t: "Decisive evidence breaks a liar. When you are sure, press Accuse. You get one chance. If you are wrong, the thief escapes.",
             },
           ],
-          pill: "DEMO OF THE IDEA · 3D GAME FOR STEAM · COMING SOON",
           begin: "Begin",
           next: "Next",
           start: "Start the investigation",
           skip: "Skip",
           otherLang: "العربية",
           sub: "Al-Muhaqqiq · Case 001",
-          open: "OPEN CASE",
+          rec: "REC",
+          casefile: "Case file",
+          caseKicker: "CASE 001 · BRIEFING",
+          caseTitle: "The case file",
+          back: "Back to the interrogation",
+          room: "INTERROGATION ROOM 02",
+          conf: "CONFIDENTIAL",
           tries: "Tries",
-          empty: "Ask anything. Real evidence appears on the board.",
-          placeholder: "Ask...",
+          empty: "Ask anything. Real evidence is pinned to the board.",
+          placeholder: "Ask the suspect...",
           ask: "Ask",
           suspects: "SUSPECTS",
           evidenceTitle: "EVIDENCE",
@@ -1828,29 +2582,43 @@
           roleFahad: "Shop worker",
           roleSara: "Customer",
           accuse: "Accuse",
-          none: "Nothing yet. Ask the right question.",
+          none: "Nothing pinned yet. Ask the right question.",
           decisive: "DECISIVE",
           verdict: "VERDICT",
           finalAccusation: "FINAL ACCUSATION",
           whoStole: "Who stole it?",
           keep: "Keep investigating",
           again: "Play again",
-          winMain: "CASE CLOSED",
-          winSub: "SOLVED",
-          loseMain: "ESCAPED",
-          loseSub: "CASE COLD",
-          winLine: "You caught {n}. Questions left: {q}.",
+          share: "Share",
+          copied: "Copied. Paste it anywhere.",
+          winMain: "Case closed.",
+          winSub: "Solved",
+          loseMain: "The thief escaped.",
+          loseSub: "Cold case",
+          caseWin: "CASE 001 · FILE CLOSED",
+          caseLose: "CASE 001 · COLD CASE",
+          winLine: "You caught {n}. Justice served.",
           loseLine: "It was {n}. The cash is gone for good.",
-          soon: "COMING SOON",
-          teaserTitle: "The 3D version is planned for Steam",
-          teaserText:
-            "This web game is only a demo of the idea: a full 3D detective world you explore and question by voice.",
+          whoWin: "Arrested",
+          whoLose: "The real thief",
+          statQ: "Questions",
+          statE: "Evidence",
+          statD: "Decisive",
+          statT: "Time",
+          shareWin:
+            "I solved Case 001 in Al-Muhaqqiq, an AI detective game where the suspects lie. Can you?",
+          shareLose:
+            "The thief escaped me in Al-Muhaqqiq, an AI detective game. Can you catch them?",
           soonShort:
-            "3D version planned for Steam. This web game is a demo of the idea.",
-          questioning: "Questioning: ",
+            "Demo of the idea · a PC game version is planned for Steam",
+          questioning: "Subject: ",
           now: "Now questioning ",
           you: "You",
           lost: "Connection lost, ask again.",
+          voiceAi: "AI voice",
+          voiceBrowser: "Browser voice",
+          voiceOff:
+            "The AI voice is off right now, so you will hear your browser's voice instead.",
           names: { fahad: "Fahad", sara: "Sara" },
         },
         ar: {
@@ -1876,17 +2644,22 @@
               t: "الدليل الحاسم يكسر الكاذب. إذا تأكدت اضغط اتهم، وعندك فرصة وحدة بس. إذا غلطت المجرم يهرب.",
             },
           ],
-          pill: "ديمو للفكرة · لعبة ثلاثية الأبعاد على Steam · ترقبوا",
           begin: "ابدأ",
           next: "التالي",
           start: "ابدأ التحقيق",
           skip: "تخطي",
           otherLang: "English",
           sub: "القضية ٠٠١ · لعبة تحقيق",
-          open: "قضية مفتوحة",
+          rec: "تسجيل",
+          casefile: "ملف القضية",
+          caseKicker: "القضية ٠٠١ · الملخص",
+          caseTitle: "ملف القضية",
+          back: "ارجع للتحقيق",
+          room: "غرفة التحقيق ٠٢",
+          conf: "سري",
           tries: "المحاولات",
-          empty: "اسأل أي شيء، والأدلة الحقيقية تظهر في اللوحة.",
-          placeholder: "اسأل...",
+          empty: "اسأل أي شيء، والأدلة الحقيقية تنثبت على اللوحة.",
+          placeholder: "اسأل المشتبه...",
           ask: "اسأل",
           suspects: "المشتبهون",
           evidenceTitle: "الأدلة",
@@ -1894,29 +2667,42 @@
           roleFahad: "عامل في المحل",
           roleSara: "زبونة",
           accuse: "اتهم",
-          none: "لا شيء بعد. اسأل السؤال الصحيح.",
+          none: "ما فيه شيء على اللوحة. اسأل السؤال الصحيح.",
           decisive: "حاسم",
           verdict: "الحكم",
           finalAccusation: "الاتهام النهائي",
           whoStole: "من السارق؟",
           keep: "كمّل التحقيق",
           again: "العب مرة ثانية",
-          winMain: "القضية مغلقة",
+          share: "شارك",
+          copied: "اننسخ. الصقه وين ما تبي.",
+          winMain: "القضية مغلقة.",
           winSub: "تم الحل",
-          loseMain: "هرب المجرم",
+          loseMain: "هرب المجرم.",
           loseSub: "قضية باردة",
-          winLine: "قبضت على {n}. الأسئلة المتبقية: {q}.",
+          caseWin: "القضية ٠٠١ · أُغلق الملف",
+          caseLose: "القضية ٠٠١ · قضية باردة",
+          winLine: "قبضت على {n}. تحققت العدالة.",
           loseLine: "كان {n}. والفلوس راحت للأبد.",
-          soon: "ترقبوا",
-          teaserTitle: "النسخة ثلاثية الأبعاد مخططة على Steam",
-          teaserText:
-            "هذي اللعبة مجرد ديمو للفكرة: عالم تحقيق ثلاثي الأبعاد تتجول فيه وتستجوب المشتبهين بصوتك.",
-          soonShort:
-            "النسخة ثلاثية الأبعاد مخططة على Steam. هذي اللعبة ديمو للفكرة.",
-          questioning: "التحقيق مع: ",
+          whoWin: "المقبوض عليه",
+          whoLose: "السارق الحقيقي",
+          statQ: "الأسئلة",
+          statE: "الأدلة",
+          statD: "الحاسمة",
+          statT: "الوقت",
+          shareWin:
+            "حللت القضية ٠٠١ في لعبة المحقق، لعبة تحقيق بالذكاء الاصطناعي والمشتبهون فيها يكذبون. تقدر؟",
+          shareLose:
+            "هرب مني السارق في لعبة المحقق، لعبة تحقيق بالذكاء الاصطناعي. تقدر تمسكه؟",
+          soonShort: "تجربة للفكرة · نسخة مخططة على Steam.",
+          questioning: "المشتبه: ",
           now: "الآن تحقق مع ",
           you: "أنت",
           lost: "انقطع الاتصال، اسأل مرة ثانية.",
+          voiceAi: "صوت الذكاء الاصطناعي",
+          voiceBrowser: "صوت المتصفح",
+          voiceOff:
+            "صوت الذكاء الاصطناعي مطفي حالياً، راح تسمع صوت المتصفح بدله.",
           names: { fahad: "فهد", sara: "سارة" },
         },
       };
@@ -1927,9 +2713,19 @@
       } catch (_) {}
       const t = (k) => T[lang][k];
       const nm = (id) => T[lang].names[id];
+      const num = (n) =>
+        lang === "ar"
+          ? Number(n).toLocaleString("ar-SA", { useGrouping: false })
+          : String(n);
+      const fmtTime = (s) => {
+        const m = Math.floor(s / 60),
+          r = s % 60;
+        return num(m) + ":" + (r < 10 ? num(0) : "") + num(r);
+      };
 
       /* ---------- state ---------- */
       const MAX_TRIES = 5;
+      const TOTAL_CLUES = 5;
       const voices = { fahad: "حامد", sara: "زارية" };
       const lastIds = { fahad: "", sara: "" };
       const seen = new Set();
@@ -1937,7 +2733,9 @@
       let suspect = "fahad",
         tries = MAX_TRIES,
         busy = false,
-        listening = false;
+        listening = false,
+        startTs = 0,
+        clockTimer = null;
       let currentAudio = null,
         arVoices = [],
         enVoices = [],
@@ -1983,11 +2781,17 @@
         ask: "ask.mp3",
         win: "win.mp3",
         lose: "lose.mp3",
+        lang: "lang.mp3",
       };
       const missing = new Set();
       const ambient = new Audio("/static/sfx/ambient.mp3");
       ambient.loop = true;
       ambient.volume = 0.03;
+      ["pointerdown", "keydown"].forEach((ev) =>
+        document.addEventListener(ev, () => ambient.play().catch(() => {}), {
+          once: true,
+        }),
+      );
       let audioCtx = null;
 
       function synth(type) {
@@ -2008,6 +2812,7 @@
             decisive: ["triangle", 520, 1040, 0.4, 0.12],
             win: ["triangle", 440, 880, 0.4, 0.12],
             lose: ["sawtooth", 300, 90, 0.5, 0.06],
+            lang: ["sine", 500, 900, 0.12, 0.06],
           }[type];
           if (!p) return;
           osc.type = p[0];
@@ -2029,9 +2834,35 @@
         };
         a.play().catch(() => {});
       }
+      function guard(s) {
+        const edge = "(^|[\\s،,.!؟?])";
+        return s
+          .replace(
+            /^\s*(?:Reply\s+)?Language\s*[:=]\s*(?:Arabic(?:,\s*Saudi dialect)?|English(?:\s+only)?\.?(?:\s*Do not use any Arabic\.?)?)\s*/i,
+            "",
+          )
+          .replace(
+            new RegExp(edge + "يا\\s+[\\u0600-\\u06FF]+[،,]?\\s*", "g"),
+            "$1",
+          )
+          .replace(
+            new RegExp(
+              edge + "(?:والله|بالله|تالله)(?:\\s+العظيم)?[،,]?\\s*",
+              "g",
+            ),
+            "$1",
+          )
+          .replace(new RegExp(edge + "طال عمرك[،,]?\\s*", "g"), "$1")
+          .replace(/[،,]\s*([.!؟?])/g, "$1")
+          .replace(/\s{2,}/g, " ")
+          .replace(/\s+([،,.!؟?])/g, "$1")
+          .replace(/^[،,.\s]+/, "")
+          .trim();
+      }
 
       /* ---------- language ---------- */
       function applyLang() {
+        renderVoiceBadge();
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         document
@@ -2046,9 +2877,12 @@
         document.getElementById("who").textContent =
           t("questioning") + nm(suspect);
         renderEvidence();
+        tickClock();
+        if (!document.getElementById("casefile").hidden) renderCase();
         if (!story.hidden) renderSlide();
       }
       function switchLang() {
+        playSfx("lang");
         const run = () => {
           lang = lang === "ar" ? "en" : "ar";
           try {
@@ -2072,6 +2906,41 @@
             });
           };
         }
+      }
+
+      /* ---------- case file (re-read the briefing) ---------- */
+      function renderCase() {
+        const box = document.getElementById("cfBody");
+        box.replaceChildren();
+        T[lang].slides.slice(1).forEach((s) => {
+          const d = document.createElement("div");
+          d.className = "cf-item";
+          const k = document.createElement("small");
+          k.textContent = s.k;
+          const p = document.createElement("p");
+          p.textContent = s.t;
+          d.append(k, p);
+          box.append(d);
+        });
+      }
+      function openCase() {
+        playSfx("pin");
+        renderCase();
+        document.getElementById("casefile").hidden = false;
+      }
+      function closeCase() {
+        document.getElementById("casefile").hidden = true;
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeCase();
+      });
+
+      /* ---------- recorder clock ---------- */
+      function elapsed() {
+        return startTs ? Math.round((Date.now() - startTs) / 1000) : 0;
+      }
+      function tickClock() {
+        document.getElementById("clock").textContent = fmtTime(elapsed());
       }
 
       /* ---------- story splash ---------- */
@@ -2104,12 +2973,6 @@
         p.className = "stext" + (slide === 0 ? " tag" : "");
         p.append(words(s.t, slide === 0 ? 700 : 200));
         body.append(p);
-        if (slide === 0) {
-          const pill = document.createElement("span");
-          pill.className = "pill";
-          pill.textContent = t("pill");
-          body.append(pill);
-        }
         const last = slide === T[lang].slides.length - 1;
         document.getElementById("sLbl").textContent =
           slide === 0 ? t("begin") : last ? t("start") : t("next");
@@ -2156,6 +3019,10 @@
       function start() {
         playSfx("start");
         ambient.play().catch(() => {});
+        if (!startTs) {
+          startTs = Date.now();
+          clockTimer = setInterval(tickClock, 1000);
+        }
         story.classList.add("leaving");
         document.getElementById("main").classList.remove("pre");
         setTimeout(() => {
@@ -2211,7 +3078,7 @@
         return { bubble: p, span };
       }
 
-      /* evidence board */
+      /* evidence board + red string */
       function makeLi(it, animate) {
         const li = document.createElement("li");
         li.textContent = lang === "ar" ? it.ar : it.text;
@@ -2222,6 +3089,47 @@
         if (!animate) li.classList.add("static");
         return li;
       }
+      let stringTimer = null;
+      function scheduleStrings(animateLast, delay = 460) {
+        clearTimeout(stringTimer);
+        stringTimer = setTimeout(() => drawStrings(animateLast), delay);
+      }
+      function drawStrings(animateLast) {
+        const box = document.querySelector(".evidence-box");
+        const svg = document.getElementById("strings");
+        svg.replaceChildren();
+        const lis = [...document.querySelectorAll("#evidence li:not(.none)")];
+        if (lis.length < 2) return;
+        const b = box.getBoundingClientRect();
+        svg.setAttribute("width", b.width);
+        svg.setAttribute("height", b.height);
+        const pts = lis.map((li) => {
+          const r = li.getBoundingClientRect();
+          return [r.left - b.left + r.width / 2, r.top - b.top + 1];
+        });
+        for (let i = 1; i < pts.length; i++) {
+          const [x1, y1] = pts[i - 1],
+            [x2, y2] = pts[i];
+          const p = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path",
+          );
+          const sag = 22 + Math.abs(x2 - x1) * 0.1;
+          p.setAttribute(
+            "d",
+            `M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag} ${x2} ${y2}`,
+          );
+          if (animateLast && i === pts.length - 1) {
+            p.setAttribute("pathLength", "1");
+            p.classList.add("draw");
+          }
+          svg.append(p);
+        }
+      }
+      new ResizeObserver(() => scheduleStrings(false, 80)).observe(
+        document.querySelector(".evidence-box"),
+      );
+
       function renderEvidence() {
         const box = document.getElementById("evidence");
         box.replaceChildren();
@@ -2230,12 +3138,15 @@
           li.className = "none static";
           li.textContent = t("none");
           box.append(li);
+          scheduleStrings(false, 50);
           return;
         }
         evidenceList.forEach((it) => box.append(makeLi(it, false)));
+        scheduleStrings(false, 120);
       }
       function addEvidence(items) {
         const box = document.getElementById("evidence");
+        let added = false;
         for (const it of items) {
           if (seen.has(it.text)) continue;
           seen.add(it.text);
@@ -2244,7 +3155,9 @@
           if (none) none.remove();
           box.append(makeLi(it, true));
           playSfx(it.conclusive ? "decisive" : "pin");
+          added = true;
         }
+        if (added) scheduleStrings(true);
       }
 
       /* ---------- voice in ---------- */
@@ -2352,6 +3265,7 @@
             "/speak?suspect=" + id + "&text=" + encodeURIComponent(text),
           );
           if (!r.ok) throw new Error("voice failed");
+          setVoiceMode("ai");
           const blob = await r.blob();
           const a = new Audio(URL.createObjectURL(blob));
           currentAudio = a;
@@ -2370,6 +3284,7 @@
           };
           await a.play();
         } catch (err) {
+          setVoiceMode("browser");
           speakBrowser(text, id, begin, done);
         }
       }
@@ -2397,6 +3312,7 @@
           .forEach((b) => (b.disabled = true));
         lockInput();
         stopSpeech();
+        clearInterval(clockTimer);
         const acc = document.getElementById("accuse");
         acc.classList.add("leaving");
         setTimeout(() => {
@@ -2405,58 +3321,164 @@
           showVerdict(data);
         }, 450);
       }
+
+      /* ---------- result screen ---------- */
+      let lastResult = null;
+      function countUp(el, to, fmt, delay) {
+        el.textContent = fmt(0);
+        setTimeout(() => {
+          const t0 = performance.now(),
+            dur = 1000;
+          (function f(now) {
+            const p = Math.min(1, (now - t0) / dur),
+              e = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(Math.round(to * e));
+            if (p < 1) requestAnimationFrame(f);
+          })(t0);
+        }, delay);
+      }
       function showVerdict(d) {
         const win = d.correct;
+        const thief = d.thief || suspect;
+        lastResult = win;
         const el = document.getElementById("verdict");
-        const vids = [
-          document.getElementById("vVid"),
-          document.getElementById("vBlur"),
-        ];
         el.className = "verdict " + (win ? "win" : "lose");
-        document.getElementById("stampMain").textContent = t(
-          win ? "winMain" : "loseMain",
+        const panel = document.getElementById("vContent");
+        panel.classList.remove("show");
+        document.getElementById("stamp").classList.remove("slam");
+        ["wave1", "wave2"].forEach((id) =>
+          document.getElementById(id).classList.remove("go"),
         );
+
+        document
+          .getElementById("sealPath")
+          .setAttribute("d", win ? "M5 13l4 4L19 7" : "M6 6l12 12M18 6L6 18");
         document.getElementById("stampSub").textContent = t(
           win ? "winSub" : "loseSub",
         );
+        document.getElementById("vKicker").textContent = t(
+          win ? "caseWin" : "caseLose",
+        );
+        document.getElementById("vHead").textContent = "";
         document.getElementById("vLine").textContent = t(
           win ? "winLine" : "loseLine",
-        )
-          .replace("{n}", nm(d.thief || suspect))
-          .replace(
-            "{q}",
-            lang === "ar" ? tries.toLocaleString("ar-SA") : tries,
-          );
-        vids.forEach((v) => {
+        ).replace("{n}", nm(thief));
+        document.getElementById("vWhoLbl").textContent = t(
+          win ? "whoWin" : "whoLose",
+        );
+        document.getElementById("vWho").textContent = nm(thief);
+        const av = document.getElementById("vAv");
+        av.replaceChildren(
+          document
+            .querySelector('.suspect[data-id="' + thief + '"] .avatar svg')
+            .cloneNode(true),
+        );
+
+        const stats = [
+          [t("statQ"), MAX_TRIES - tries, num],
+          [
+            t("statE"),
+            evidenceList.length,
+            (v) => num(v) + "/" + num(TOTAL_CLUES),
+          ],
+          [t("statD"), evidenceList.filter((x) => x.conclusive).length, num],
+          [t("statT"), elapsed(), fmtTime],
+        ];
+        const box = document.getElementById("vStats");
+        box.replaceChildren();
+        const nums = stats.map(([label, , fmt]) => {
+          const s = document.createElement("div");
+          s.className = "stat";
+          const b = document.createElement("b");
+          b.textContent = fmt(0);
+          const sm = document.createElement("small");
+          sm.textContent = label;
+          s.append(b, sm);
+          box.append(s);
+          return b;
+        });
+
+        const media = document.getElementById("vMedia");
+        [
+          document.getElementById("vVid"),
+          document.getElementById("vBlur"),
+        ].forEach((v) => {
           v.src = win ? "/static/win.mp4" : "/static/lose.mp4";
           v.loop = win;
           v.play().catch(() => {});
         });
         el.hidden = false;
         requestAnimationFrame(() => el.classList.add("on"));
+
         setTimeout(() => {
           document.getElementById("stamp").classList.add("slam");
+          ["wave1", "wave2"].forEach((id) =>
+            document.getElementById(id).classList.add("go"),
+          );
           el.classList.add("shake");
           playSfx(win ? "win" : "stamp");
-          if (win) burst(el);
+          if (win) burst(media);
           setTimeout(() => el.classList.remove("shake"), 520);
-        }, 1300);
-        if (!win) setTimeout(() => playSfx("lose"), 2300);
-        setTimeout(
-          () => document.getElementById("vContent").classList.add("show"),
-          2600,
-        );
+        }, 1100);
+        if (!win) setTimeout(() => playSfx("lose"), 2100);
+        setTimeout(() => {
+          document
+            .getElementById("vHead")
+            .replaceChildren(words(t(win ? "winMain" : "loseMain"), 0));
+          panel.classList.add("show");
+          stats.forEach(([, v, fmt], i) =>
+            countUp(nums[i], v, fmt, 700 + i * 120),
+          );
+        }, 1900);
       }
       function burst(host) {
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 34; i++) {
           const s = document.createElement("i");
           s.className = "spark";
           const a = Math.random() * Math.PI * 2,
-            d = 140 + Math.random() * 260;
+            d = 140 + Math.random() * 280;
           s.style.setProperty("--dx", Math.cos(a) * d + "px");
           s.style.setProperty("--dy", Math.sin(a) * d + "px");
           host.append(s);
           setTimeout(() => s.remove(), 1400);
+        }
+      }
+      function toast(msg, ms) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toast.h);
+        toast.h = setTimeout(() => (el.hidden = true), ms || 4000);
+      }
+      async function share() {
+        const text = t(lastResult ? "shareWin" : "shareLose");
+        try {
+          if (navigator.share)
+            return await navigator.share({
+              title: "Al-Muhaqqiq · المحقق",
+              text,
+              url: location.origin,
+            });
+          await navigator.clipboard.writeText(text + " " + location.origin);
+          toast(t("copied"));
+        } catch (_) {}
+      }
+
+      let voiceMode = null,
+        voiceWarned = false;
+      function renderVoiceBadge() {
+        if (!voiceMode) return;
+        const b = document.getElementById("voiceBadge");
+        b.hidden = false;
+        b.textContent = t(voiceMode === "ai" ? "voiceAi" : "voiceBrowser");
+        b.className = "voice-badge " + voiceMode;
+      }
+      function setVoiceMode(mode) {
+        voiceMode = mode;
+        renderVoiceBadge();
+        if (mode === "browser" && !voiceWarned) {
+          voiceWarned = true;
+          toast(t("voiceOff"), 6000);
         }
       }
 
@@ -2501,6 +3523,7 @@
           es.close();
           busy = false;
           if (!failed) {
+            full = guard(full) || full;
             playReply(full, id, line);
             tries--;
           }
@@ -2513,6 +3536,14 @@
           if (!full && !failed) line.span.textContent = t("lost");
         };
       }
+
+      /* accuse cards get the same portraits as the polaroids */
+      document.querySelectorAll("#accuse .choices button").forEach((b) => {
+        const svg = document.querySelector(
+          '.suspect[data-id="' + b.dataset.pick + '"] .avatar svg',
+        );
+        b.querySelector(".av").append(svg.cloneNode(true));
+      });
 
       renderTries();
       applyLang();

@@ -88,13 +88,8 @@ def ask(
         or "(none)"
     )
     background = "\n".join(f for f in all_found if f not in cited_words) or "(none)"
-    language = (
-        "Arabic, Saudi dialect"
-        if lang == "ar"
-        else "English only. Do not use any Arabic."
-    )
+
     prompt = (
-        f"Reply language: {language}\n\n"
         f"Evidence the detective pointed to just now (react to it):\n{cited}\n\n"
         f"Other true facts (background only; you do not know the police found them. "
         f"Never mention them unless the detective asks about them directly):\n{background}\n\n"
@@ -106,7 +101,7 @@ def ask(
         try:
             events = client.interactions.create(
                 model=MODEL,
-                system_instruction=make_rules(s),
+                system_instruction=make_rules(s, lang),
                 input=prompt,
                 previous_interaction_id=last_id or None,
                 stream=True,
